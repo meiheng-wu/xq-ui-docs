@@ -1,0 +1,92 @@
+:root {
+	--docs-bg: #ffffff;
+	--docs-bg-soft: #f8f9fb;
+	--docs-sidebar-bg: #fbfbfc;
+	--docs-border: #e6e8eb;
+	--docs-text: #1f2329;
+	--docs-text-2: #646a73;
+	--docs-text-3: #8f959e;
+	--docs-primary: #4080ff;
+	--docs-primary-weak: rgba(64, 128, 255, 0.08);
+	--docs-code-bg: #f5f6f8;
+	--docs-phone-bezel: #1f2329;
+	--docs-topbar-bg: #10131a;
+	--docs-topbar-text: #e8eaf0;
+}
+
+html.dark {
+	--docs-bg: #10131a;
+	--docs-bg-soft: #161a22;
+	--docs-sidebar-bg: #12151d;
+	--docs-border: #2a2f3a;
+	--docs-text: #e8eaf0;
+	--docs-text-2: #a2a9b8;
+	--docs-text-3: #6b7280;
+	--docs-primary: #5c95ff;
+	--docs-primary-weak: rgba(92, 149, 255, 0.14);
+	--docs-code-bg: #1a1e28;
+	--docs-phone-bezel: #2a2f3a;
+	--docs-topbar-bg: #0a0d13;
+	--docs-topbar-text: #e8eaf0;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+	height: 100%;
+}
+
+body {
+	font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB',
+		'Microsoft YaHei', sans-serif;
+	font-size: 14px;
+	color: var(--docs-text);
+	background: var(--docs-bg);
+	-webkit-font-smoothing: antialiased;
+}
+
+#app {
+	height: 100%;
+}
+
+a {
+	color: inherit;
+	text-decoration: none;
+}
+
+code {
+	font-family: 'JetBrains Mono', Consolas, Menlo, monospace;
+	font-size: 13px;
+	background: var(--docs-code-bg);
+	padding: 2px 6px;
+	border-radius: 4px;
+}
+
+pre {
+	margin: 0;
+	padding: 16px;
+	background: var(--docs-code-bg);
+	border-radius: 8px;
+	overflow: auto;
+	font-size: 13px;
+	line-height: 1.7;
+}
+
+pre code {
+	padding: 0;
+	background: transparent;
+}
+
+::-webkit-scrollbar {
+	width: 6px;
+	height: 6px;
+}
+::-webkit-scrollbar-thumb {
+	background: var(--docs-border);
+	border-radius: 3px;
+}
