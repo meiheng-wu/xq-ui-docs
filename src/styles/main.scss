@@ -1,16 +1,22 @@
 :root {
 	--docs-bg: #ffffff;
-	--docs-bg-soft: #f8f9fb;
-	--docs-sidebar-bg: #fbfbfc;
-	--docs-border: #e6e8eb;
-	--docs-text: #1f2329;
-	--docs-text-2: #646a73;
-	--docs-text-3: #8f959e;
-	--docs-primary: #4080ff;
-	--docs-primary-weak: rgba(64, 128, 255, 0.08);
-	--docs-code-bg: #f5f6f8;
-	--docs-phone-bezel: #1f2329;
-	--docs-topbar-bg: #10131a;
+	--docs-bg-soft: #f5f7fa;
+	--docs-sidebar-bg: #ffffff;
+	--docs-border: #e4e7ed;
+	--docs-border-strong: #d4d7de;
+	--docs-text: #303133;
+	--docs-text-2: #606266;
+	--docs-text-3: #909399;
+	--docs-primary: #409eff;
+	--docs-primary-dark: #337ecc;
+	--docs-primary-weak: rgba(64, 158, 255, 0.1);
+	--docs-success: #529b2e;
+	--docs-success-weak: rgba(103, 194, 58, 0.12);
+	--docs-success-border: rgba(103, 194, 58, 0.35);
+	--docs-code-bg: #f5f7fa;
+	--docs-type: #476582;
+	--docs-phone-bezel: #303133;
+	--docs-topbar-bg: #1d2129;
 	--docs-topbar-text: #e8eaf0;
 }
 
@@ -19,15 +25,37 @@ html.dark {
 	--docs-bg-soft: #161a22;
 	--docs-sidebar-bg: #12151d;
 	--docs-border: #2a2f3a;
+	--docs-border-strong: #3a4050;
 	--docs-text: #e8eaf0;
 	--docs-text-2: #a2a9b8;
 	--docs-text-3: #6b7280;
 	--docs-primary: #5c95ff;
+	--docs-primary-dark: #79bbff;
 	--docs-primary-weak: rgba(92, 149, 255, 0.14);
+	--docs-success: #67c23a;
+	--docs-success-weak: rgba(103, 194, 58, 0.16);
+	--docs-success-border: rgba(103, 194, 58, 0.4);
 	--docs-code-bg: #1a1e28;
+	--docs-type: #7d9cbf;
 	--docs-phone-bezel: #2a2f3a;
 	--docs-topbar-bg: #0a0d13;
 	--docs-topbar-text: #e8eaf0;
+}
+
+/* Element Plus 暗黑模式跟随文档站 html.dark 开关 */
+html.dark {
+	color-scheme: dark;
+	--el-bg-color: #161a22;
+	--el-bg-color-overlay: #1a1e28;
+	--el-bg-color-page: #10131a;
+	--el-text-color-primary: #e8eaf0;
+	--el-text-color-regular: #a2a9b8;
+	--el-border-color: #2a2f3a;
+	--el-border-color-light: #2a2f3a;
+	--el-border-color-lighter: #262b36;
+	--el-fill-color-light: #1d222e;
+	--el-fill-color-lighter: #191e29;
+	--el-fill-color-blank: #10131a;
 }
 
 * {
@@ -42,8 +70,8 @@ body {
 }
 
 body {
-	font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB',
-		'Microsoft YaHei', sans-serif;
+	font-family: 'Helvetica Neue', Helvetica, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei',
+		'微软雅黑', Arial, sans-serif;
 	font-size: 14px;
 	color: var(--docs-text);
 	background: var(--docs-bg);
@@ -65,6 +93,7 @@ code {
 	background: var(--docs-code-bg);
 	padding: 2px 6px;
 	border-radius: 4px;
+	color: var(--docs-type);
 }
 
 pre {
@@ -87,6 +116,9 @@ pre code {
 	height: 6px;
 }
 ::-webkit-scrollbar-thumb {
-	background: var(--docs-border);
+	background: var(--docs-border-strong);
 	border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+	background: var(--docs-text-3);
 }

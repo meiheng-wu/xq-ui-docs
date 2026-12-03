@@ -71,11 +71,11 @@ function onLoad() {
 
 <style scoped>
 .phone {
-	width: 300px;
-	height: 600px;
+	width: 420px;
+	height: min(840px, calc(100vh - 128px));
 	background: var(--docs-phone-bezel);
-	border-radius: 36px;
-	padding: 10px;
+	border-radius: 48px;
+	padding: 14px;
 	box-shadow:
 		0 12px 40px rgba(0, 0, 0, 0.2),
 		inset 0 0 0 2px rgba(255, 255, 255, 0.06);
@@ -85,13 +85,13 @@ function onLoad() {
 
 .phone__notch {
 	position: absolute;
-	top: 10px;
+	top: 14px;
 	left: 50%;
 	transform: translateX(-50%);
-	width: 120px;
-	height: 24px;
+	width: 150px;
+	height: 30px;
 	background: var(--docs-phone-bezel);
-	border-radius: 0 0 14px 14px;
+	border-radius: 0 0 18px 18px;
 	z-index: 2;
 	pointer-events: none;
 }
@@ -99,7 +99,7 @@ function onLoad() {
 .phone__screen {
 	width: 100%;
 	height: 100%;
-	border-radius: 28px;
+	border-radius: 36px;
 	background: var(--docs-bg-soft);
 	overflow: hidden;
 	display: flex;
@@ -107,19 +107,19 @@ function onLoad() {
 }
 
 .phone__statusbar {
-	height: 32px;
+	height: 40px;
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	padding: 0 18px;
-	font-size: 11px;
+	padding: 0 22px;
+	font-size: 13px;
 	font-weight: 600;
 	color: var(--docs-text);
 	flex-shrink: 0;
 }
 
 .phone__status-icons {
-	font-size: 10px;
+	font-size: 12px;
 }
 
 .phone__body {
@@ -143,13 +143,13 @@ function onLoad() {
 	justify-content: center;
 	gap: 6px;
 	color: var(--docs-text-3);
-	font-size: 13px;
+	font-size: 15px;
 	padding: 20px;
 	text-align: center;
 }
 
 .phone__empty-sub {
-	font-size: 12px;
+	font-size: 14px;
 	color: var(--docs-text-3);
 	opacity: 0.8;
 }

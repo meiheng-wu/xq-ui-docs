@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
+import { Sunny, Moon } from '@element-plus/icons-vue'
 
 const dark = ref(document.documentElement.classList.contains('dark'))
 
@@ -12,19 +13,28 @@ function toggle() {
 <template>
 	<header class="topbar">
 		<div class="topbar__banner">
-			Xq UI X 支持 uni-app x TypeScript 蒸汽模式 🔥 112 个组件开箱即用，多主题 / 暗黑模式 /
+			Xq UI X 支持 uni-app x TypeScript 蒸汽模式 🔥 115 个组件开箱即用，多主题 / 暗黑模式 /
 			国际化文档同步上线
 		</div>
 		<div class="topbar__main">
-			<div class="topbar__spacer"></div>
+			<div class="topbar__brand" @click="$router?.push('/')">
+				<img src="/logo.svg" alt="logo" class="topbar__logo" />
+				<span class="topbar__name">Xq UI X</span>
+				<span class="topbar__version">0.2.0</span>
+			</div>
 			<nav class="topbar__nav">
 				<a href="#/" class="topbar__link topbar__link--active">组件</a>
 				<a href="#/" class="topbar__link">工具</a>
 				<a href="#/" class="topbar__link">示例</a>
 			</nav>
-			<button class="topbar__theme" :title="dark ? '切换亮色' : '切换暗色'" @click="toggle">
-				{{ dark ? '🌙' : '☀️' }}
-			</button>
+			<div class="topbar__spacer"></div>
+			<el-button
+				class="topbar__theme"
+				:icon="dark ? Moon : Sunny"
+				circle
+				:title="dark ? '切换亮色' : '切换暗色'"
+				@click="toggle"
+			/>
 			<a
 				class="topbar__repo"
 				href="https://gitee.com/cjwdwumh/xq-ui-x-demo"
@@ -72,7 +82,33 @@ function toggle() {
 	display: flex;
 	align-items: center;
 	padding: 0 24px;
-	gap: 20px;
+	gap: 24px;
+}
+
+.topbar__brand {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	cursor: pointer;
+}
+
+.topbar__logo {
+	width: 24px;
+	height: 24px;
+}
+
+.topbar__name {
+	font-size: 16px;
+	font-weight: 700;
+}
+
+.topbar__version {
+	font-size: 11px;
+	color: var(--docs-primary);
+	background: var(--docs-primary-weak);
+	border-radius: 999px;
+	padding: 1px 8px;
+	font-weight: 600;
 }
 
 .topbar__spacer {
@@ -91,23 +127,17 @@ function toggle() {
 	border-radius: 6px;
 }
 
-.topbar__link:hover,
+.topbar__link:hover {
+	color: var(--docs-primary);
+}
+
 .topbar__link--active {
 	color: var(--docs-primary);
-	background: var(--docs-primary-weak);
+	font-weight: 600;
 }
 
 .topbar__theme {
-	border: none;
-	background: transparent;
 	font-size: 16px;
-	cursor: pointer;
-	padding: 6px 8px;
-	border-radius: 6px;
-}
-
-.topbar__theme:hover {
-	background: var(--docs-bg-soft);
 }
 
 .topbar__repo {

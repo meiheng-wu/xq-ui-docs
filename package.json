@@ -5,15 +5,18 @@
 	"type": "module",
 	"scripts": {
 		"copy-h5": "node scripts/copy-h5.mjs",
-		"predev": "node scripts/copy-h5.mjs",
+		"gen-examples": "node scripts/gen-examples.mjs",
+		"predev": "node scripts/gen-examples.mjs && node scripts/copy-h5.mjs",
 		"dev": "vite",
-		"prebuild": "node scripts/copy-h5.mjs",
+		"prebuild": "node scripts/gen-examples.mjs && node scripts/copy-h5.mjs",
 		"build": "vue-tsc --noEmit && vite build",
-		"prebuild:pages": "node scripts/copy-h5.mjs",
+		"prebuild:pages": "node scripts/gen-examples.mjs && node scripts/copy-h5.mjs",
 		"build:pages": "vue-tsc --noEmit && vite build --base=/xq-ui-docs/",
 		"preview": "vite preview"
 	},
 	"dependencies": {
+		"@element-plus/icons-vue": "^2.3.2",
+		"element-plus": "^2.14.9",
 		"vue": "^3.5.13",
 		"vue-router": "^4.5.0"
 	},
