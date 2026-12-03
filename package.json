@@ -9,6 +9,8 @@
 		"dev": "vite",
 		"prebuild": "node scripts/copy-h5.mjs",
 		"build": "vue-tsc --noEmit && vite build",
+		"prebuild:pages": "node scripts/copy-h5.mjs",
+		"build:pages": "vue-tsc --noEmit && vite build --base=/xq-ui-docs/",
 		"preview": "vite preview"
 	},
 	"dependencies": {

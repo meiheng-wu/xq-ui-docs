@@ -19,5 +19,5 @@
 			"@components-config": ["../Xq UI X/common/components.config.ts"]
 		}
 	},
-	"include": ["src/**/*.ts", "src/**/*.vue", "vite.config.ts"]
+	"include": ["src/**/*.ts", "src/**/*.vue"]
 }

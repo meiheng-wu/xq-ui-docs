@@ -15,13 +15,11 @@
  * 3. GitHub Pages 外部地址（兜底，未内置产物时）
  */
 function resolveBase(): string {
-	// @ts-expect-error Vite 注入
-	const env = import.meta.env?.VITE_DEMO_H5_BASE
+	const env = import.meta.env?.VITE_DEMO_H5_BASE as string | undefined
 	if (env) return env
-	// public/h5 是否内置由构建期常量注入；dev 下探测 public 目录
-	// @ts-expect-error 构建期 define 注入
+	// public/h5 是否内置由构建期常量注入
 	if (import.meta.env?.VITE_H5_EMBEDDED) return 'h5/index.html?'
-	return 'https://cjwdwumh.github.io/xq-ui-x-demo/'
+	return 'https://meiheng-wu.github.io/xq-ui-x-demo/'
 }
 
 const DEMO_H5_BASE: string = resolveBase()

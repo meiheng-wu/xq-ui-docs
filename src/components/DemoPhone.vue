@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, watch } from 'vue'
+import type { ComponentPublicInstance } from 'vue'
 import { demoUrl } from '@/data/demo-routes'
 
 const props = defineProps<{
@@ -13,8 +14,8 @@ const url = computed(() => demoUrl(props.componentKey))
 
 let frame: HTMLIFrameElement | null = null
 
-function onFrame(el: HTMLIFrameElement | null) {
-	frame = el
+function onFrame(el: Element | ComponentPublicInstance | null) {
+	frame = el instanceof HTMLIFrameElement ? el : null
 }
 
 // 参数桥：bridgeProps 变化后转发给 iframe 内的演示页（同源 postMessage）
@@ -30,7 +31,6 @@ function sendBridge() {
 	}
 }
 
-import { watch } from 'vue'
 watch(
 	() => props.bridgeProps,
 	() => sendBridge(),
