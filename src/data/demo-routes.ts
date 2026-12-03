@@ -8,9 +8,23 @@
  * DEMO_H5_BASE 部署后替换为线上地址，本地开发指向本地静态服务器。
  */
 
-export const DEMO_H5_BASE: string =
-	// @ts-expect-error 运行时由 Vite 注入，未配置时回落到 GitHub Pages 线上地址
-	import.meta.env?.VITE_DEMO_H5_BASE || 'https://cjwdwumh.github.io/xq-ui-x-demo/'
+/**
+ * 演示站地址解析优先级：
+ * 1. VITE_DEMO_H5_BASE 环境变量（本地联调外部 H5 站时用，.env.local）
+ * 2. 内置产物 public/h5/（存在即用，文档站部署到哪演示就在哪，零外部依赖）
+ * 3. GitHub Pages 外部地址（兜底，未内置产物时）
+ */
+function resolveBase(): string {
+	// @ts-expect-error Vite 注入
+	const env = import.meta.env?.VITE_DEMO_H5_BASE
+	if (env) return env
+	// public/h5 是否内置由构建期常量注入；dev 下探测 public 目录
+	// @ts-expect-error 构建期 define 注入
+	if (import.meta.env?.VITE_H5_EMBEDDED) return 'h5/index.html?'
+	return 'https://cjwdwumh.github.io/xq-ui-x-demo/'
+}
+
+const DEMO_H5_BASE: string = resolveBase()
 
 /** 组件 key → 演示页路径（不含前导 #/） */
 const ROUTE_MAP: Record<string, string> = {
@@ -113,5 +127,7 @@ const ROUTE_MAP: Record<string, string> = {
 export function demoUrl(key: string): string | null {
 	const route = ROUTE_MAP[key]
 	if (!route) return null
-	return `${DEMO_H5_BASE}#/` + route
+	// 内置模式 base 形如 'h5/index.html?'：query 占位避免 dev Server SPA fallback，
+	// hash 路由拼在其后由 H5 应用自身解析
+	return DEMO_H5_BASE + '#/' + route
 }

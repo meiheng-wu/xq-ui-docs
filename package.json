@@ -4,7 +4,10 @@
 	"version": "0.1.0",
 	"type": "module",
 	"scripts": {
+		"copy-h5": "node scripts/copy-h5.mjs",
+		"predev": "node scripts/copy-h5.mjs",
 		"dev": "vite",
+		"prebuild": "node scripts/copy-h5.mjs",
 		"build": "vue-tsc --noEmit && vite build",
 		"preview": "vite preview"
 	},

@@ -1,9 +1,16 @@
 import { fileURLToPath, URL } from 'node:url'
+import { existsSync } from 'node:fs'
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 
+// public/h5/ 存在（copy-h5 已跑）时注入内置演示产物标记
+const h5Embedded = existsSync(fileURLToPath(new URL('./public/h5/index.html', import.meta.url)))
+
 export default defineConfig({
 	plugins: [vue()],
+	define: {
+		'import.meta.env.VITE_H5_EMBEDDED': JSON.stringify(h5Embedded),
+	},
 	resolve: {
 		alias: {
 			'@': fileURLToPath(new URL('./src', import.meta.url)),
