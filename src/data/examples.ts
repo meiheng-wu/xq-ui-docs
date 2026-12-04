@@ -50,6 +50,9 @@ const ALIASES: Record<string, string> = {
 	tr: 'table',
 	th: 'table',
 	td: 'table',
+	// xq-form-control 是 xq-form-render 的内部零件，无独立演示，示例与 API 归到 formRender
+	'form-control': 'formRender',
+	formControl: 'formRender',
 }
 
 /** 取某组件的用法示例；无演示源码的组件返回空数组 */

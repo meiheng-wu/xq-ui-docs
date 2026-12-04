@@ -13,7 +13,7 @@ function toggle() {
 <template>
 	<header class="topbar">
 		<div class="topbar__banner">
-			Xq UI X 支持 uni-app x TypeScript 蒸汽模式 🔥 115 个组件开箱即用，多主题 / 暗黑模式 /
+			Xq UI X 支持 uni-app x TypeScript 蒸汽模式 🔥 90+ 组件开箱即用，多主题 / 暗黑模式 /
 			国际化文档同步上线
 		</div>
 		<div class="topbar__main">

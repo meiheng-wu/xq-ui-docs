@@ -2,6 +2,10 @@
  * 接入指南（/guide/:section）内容数据源。
  * 与 `Xq UI X/docs/COMPONENTS.md` 的对应章节保持一致。
  */
+import { docGroups } from './components'
+
+/** 组件总数从侧边栏数据源推导，避免文案与列表漂移 */
+export const COMPONENT_COUNT = docGroups.reduce((n, g) => n + g.items.length, 0)
 
 export interface GuideCode {
 	/** 代码块标题；缺省时回退到所属 block 的 heading */
@@ -126,7 +130,7 @@ export function createApp() {
 	{
 		key: 'platforms',
 		title: '平台支持',
-		summary: '全部 115 个组件按同一套约束编写，一次开发编译到全部平台；每个组件页顶部的平台标签与此一致。',
+		summary: `全部 ${COMPONENT_COUNT} 个组件按同一套约束编写，一次开发编译到全部平台；每个组件页顶部的平台标签与此一致。`,
 		blocks: [
 			{
 				table: {
