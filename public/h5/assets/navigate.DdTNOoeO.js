@@ -1,1 +1,0 @@
-import{y as e}from"./index-C0GQRNtQ.js";function a(a){a&&(!function(e){return-1!==p.indexOf(e)}(a)?e({url:a,type:"navigateTo"}):e({url:a,type:"switchTab"}))}const p=["/pages/example/components","/pages/example/js","/pages/example/experienceMap","/pages/example/template","/pages/example/about"];export{a as n};
