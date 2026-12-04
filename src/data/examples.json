@@ -500,12 +500,12 @@
 			"id": "avatar-cropper-0",
 			"title": "基础用法",
 			"description": "visible 控制裁剪层；未传 src 打开时自动拉起选图。拖动 / 双指缩放调整取景 → 点「确定」把当前取景固化为新图（可继续裁剪，每次结果入栈，可「上一步」回退）→ 点「完成」结束整个流程并回传 base64；确定后出现「保存」（Web 下载 / App 与小程序写入相册）",
-			"code": "<view class=\"demo-avatar-cropper__row\">\r\n\t<xq-avatar v-if=\"base !== ''\" :src=\"base\" size=\"large\" />\r\n\t<xq-avatar v-else icon=\"user\" size=\"large\" />\r\n\t<xq-button size=\"small\" type=\"primary\" @click=\"baseVisible = true\">裁剪头像</xq-button>\r\n</view>\r\n<xq-avatar-cropper v-model:visible=\"baseVisible\" :export-size=\"160\" :show-save=\"true\" @confirm=\"onBaseConfirm\" @save=\"onSaveResult\" />",
+			"code": "<view class=\"demo-avatar-cropper__row\">\r\n\t<xq-avatar v-if=\"base !== ''\" :src=\"base\" size=\"large\" />\r\n\t<xq-avatar v-else icon=\"user\" size=\"large\" />\r\n\t<xq-button size=\"small\" type=\"primary\" @click=\"baseVisible = true\">选择图片剪裁</xq-button>\r\n</view>\r\n<xq-avatar-cropper v-model:visible=\"baseVisible\" :export-size=\"160\" :show-save=\"true\" @confirm=\"onBaseConfirm\" @save=\"onSaveResult\" />",
 			"codeLines": [
 				"\t\t\t<view class=\"demo-avatar-cropper__row\">\r",
 				"\t\t\t\t<xq-avatar v-if=\"base !== ''\" :src=\"base\" size=\"large\" />\r",
 				"\t\t\t\t<xq-avatar v-else icon=\"user\" size=\"large\" />\r",
-				"\t\t\t\t<xq-button size=\"small\" type=\"primary\" @click=\"baseVisible = true\">裁剪头像</xq-button>\r",
+				"\t\t\t\t<xq-button size=\"small\" type=\"primary\" @click=\"baseVisible = true\">选择图片剪裁</xq-button>\r",
 				"\t\t\t</view>\r",
 				"\t\t\t<xq-avatar-cropper v-model:visible=\"baseVisible\" :export-size=\"160\" :show-save=\"true\" @confirm=\"onBaseConfirm\" @save=\"onSaveResult\" />\r",
 				"\t\t</demo-section>\r"
@@ -9327,6 +9327,30 @@
 		},
 		{
 			"id": "tabbar-7",
+			"title": "悬浮胶囊",
+			"description": "mode=float：圆角悬浮于底部，带投影，可与凸起按钮组合",
+			"code": "<view class=\"demo-tabbar__stage demo-tabbar__stage--mid\">\r\n\t<xq-tabbar v-model=\"tab9\" :list=\"items7\" :fixed=\"false\" :mid-button=\"true\" mode=\"float\" />\r\n</view>",
+			"codeLines": [
+				"\t\t\t<view class=\"demo-tabbar__stage demo-tabbar__stage--mid\">\r",
+				"\t\t\t\t<xq-tabbar v-model=\"tab9\" :list=\"items7\" :fixed=\"false\" :mid-button=\"true\" mode=\"float\" />\r",
+				"\t\t\t</view>\r",
+				"\t\t</demo-section>\r"
+			]
+		},
+		{
+			"id": "tabbar-8",
+			"title": "中间凹入",
+			"description": "mode=inset：中间按钮嵌进标签栏，圆形主题色底、图标反白",
+			"code": "<view class=\"demo-tabbar__stage\">\r\n\t<xq-tabbar v-model=\"tab10\" :list=\"items7\" :fixed=\"false\" :mid-button=\"true\" mode=\"inset\" />\r\n</view>",
+			"codeLines": [
+				"\t\t\t<view class=\"demo-tabbar__stage\">\r",
+				"\t\t\t\t<xq-tabbar v-model=\"tab10\" :list=\"items7\" :fixed=\"false\" :mid-button=\"true\" mode=\"inset\" />\r",
+				"\t\t\t</view>\r",
+				"\t\t</demo-section>\r"
+			]
+		},
+		{
+			"id": "tabbar-9",
 			"title": "隐藏与显示",
 			"description": "show 控制整条标签栏的显隐，隐藏后占位也一并消失",
 			"code": "<view class=\"demo-tabbar__stage\">\r\n\t<xq-tabbar v-model=\"tab8\" :list=\"items1\" :fixed=\"false\" :show=\"showBar\" />\r\n</view>\r\n<view class=\"demo-tabbar__actions\">\r\n\t<xq-button size=\"small\" @click=\"showBar = !showBar\">{{ showBar ? '隐藏标签栏' : '显示标签栏' }}</xq-button>\r\n</view>",
