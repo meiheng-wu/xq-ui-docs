@@ -19,6 +19,13 @@ const root = dirname(dirname(fileURLToPath(import.meta.url)))
 const demoRoot = join(root, '..', 'Xq UI X', 'components')
 const outFile = join(root, 'src', 'data', 'examples.json')
 
+// 组件库演示源码缺失时（如 CI 环境只拉取本仓库），沿用仓库内 examples.json 快照
+if (!existsSync(demoRoot)) {
+	console.warn('[gen-examples] 未找到组件库演示源码目录：' + demoRoot)
+	console.warn('[gen-examples] 沿用仓库内 src/data/examples.json 快照。')
+	process.exit(0)
+}
+
 /** HTML 实体解码（模板里写不了的引号等） */
 function decodeEntities(s) {
 	return s
