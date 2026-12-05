@@ -130,28 +130,24 @@ export function createApp() {
 	{
 		key: 'platforms',
 		title: '平台支持',
-		summary: `全部 ${COMPONENT_COUNT} 个组件按同一套约束编写，一次开发编译到全部平台；每个组件页顶部的平台标签与此一致。`,
+		summary: `全部 ${COMPONENT_COUNT} 个组件按同一套约束编写，一次开发编译到全部支持平台；每个组件页顶部的平台标签与此一致。`,
 		blocks: [
 			{
 				table: {
 					headers: ['平台', '渲染模式', '编译', '实测', '暗黑跟随系统', '备注'],
 					rows: [
 						['App-Android', '蒸汽模式 · 字节码', '✅', '✅ 真机', '✅ setAppTheme + 媒体查询', '需项目开启 darkmode'],
-						['App-iOS', '蒸汽模式 · 字节码', '✅', '编译通过', '✅ 同上', '—'],
-						['App-Harmony', '蒸汽模式 · 字节码', '✅', '编译通过', '✅ 同上', '—'],
 						['Web（H5）', 'VDOM', '✅', '✅ 浏览器', '✅ prefers-color-scheme', '—'],
 						['微信小程序', 'VDOM', '✅', '开发者工具', '✅ getSystemInfoSync().theme', '需 mp-weixin.darkmode: true'],
-						['支付宝小程序', 'VDOM', '✅', '编译通过', '✅ getSystemInfoSync().theme', '需 mp-alipay.darkmode: true'],
-						['百度 / 抖音 / QQ 小程序', 'VDOM', '✅', '编译通过', '视宿主实现', '按微信同款约束编写'],
 					],
 				},
 			},
 			{
-				heading: '支付宝小程序说明',
+				heading: '小程序平台适配说明',
 				ordered: [
-					'支付宝**不支持** `uni.getAppBaseInfo`、`uni.onThemeChange`。组件库已适配：小程序端统一用 `uni.getSystemInfoSync().theme` 读系统主题，监听 API 不存在时静默跳过。',
-					'要让 `theme` 字段有值，必须在 `manifest.json` 的 `mp-alipay` 节点下声明 `"darkmode": true`，并提供 `theme.json`（与微信一致）。',
-					'组件库内所有依赖 DOM 的逻辑都在运行时以 `typeof document !== \'undefined\'` / `hasDom()` 守卫，支付宝端自动走非 DOM 分支。',
+					'支付宝等部分小程序**不支持** `uni.getAppBaseInfo`、`uni.onThemeChange`。组件库已适配：小程序端统一用 `uni.getSystemInfoSync().theme` 读系统主题，监听 API 不存在时静默跳过。',
+					'要让 `theme` 字段有值，必须在 `manifest.json` 对应小程序节点下声明 `"darkmode": true`，并提供 `theme.json`（与微信一致）。',
+					'组件库内所有依赖 DOM 的逻辑都在运行时以 `typeof document !== \'undefined\'` / `hasDom()` 守卫，无 DOM 平台自动走非 DOM 分支。',
 				],
 			},
 			{
@@ -159,8 +155,7 @@ export function createApp() {
 				code: {
 					lang: 'json',
 					code: `{
-	"mp-weixin": { "appid": "wx...", "usingComponents": true, "darkmode": true },
-	"mp-alipay": { "usingComponents": true, "darkmode": true }
+	"mp-weixin": { "appid": "wx...", "usingComponents": true, "darkmode": true }
 }`,
 				},
 			},
@@ -176,7 +171,7 @@ export function createApp() {
 			},
 			{
 				paragraphs: [
-					'**条件编译约定**：`#ifdef APP` 为蒸汽模式三端；`#ifdef WEB` 为 Web；`#ifdef MP` 覆盖全部小程序（含支付宝）。组件库不使用 `#ifdef MP-WEIXIN` 之类的单平台分支，保证新增小程序平台零改动。',
+					'**条件编译约定**：`#ifdef APP` 为 App 端；`#ifdef WEB` 为 Web；`#ifdef MP` 为小程序端。组件库不使用 `#ifdef MP-WEIXIN` 之类的单平台分支，保证新增平台零改动。',
 				],
 			},
 		],

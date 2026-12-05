@@ -21,8 +21,8 @@ const nav = computed(() => neighbors(props.name))
 // 用法示例：来自演示源码 demo-section 提取（构建期生成 examples.json）
 const examples = computed(() => getExamples(props.name))
 
-// 平台兼容性（全组件一致：全部平台编译通过，详见「接入指南 · 平台支持」）
-const platforms = ['App-Android', 'App-iOS', '鸿蒙', 'H5', '微信小程序', '支付宝小程序']
+// 平台兼容性（全组件一致：全部支持平台编译通过，详见「接入指南 · 平台支持」）
+const platforms = ['App-Android', 'H5', '微信小程序']
 
 // ---- alert-tips 参数桥打样：面板状态 → postMessage 到 iframe ----
 const bridge = ref<Record<string, unknown>>({})
