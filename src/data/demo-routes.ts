@@ -29,17 +29,23 @@ const ROUTE_MAP: Record<string, string> = {
 	'action-sheet': 'pages/componentsB/actionSheet/index',
 	'alert-tips': 'pages/componentsB/alertTips/index',
 	'avatar': 'pages/componentsC/avatar/index',
+	'avatarGroup': 'pages/componentsC/avatar/index',
 	'avatar-cropper': 'pages/componentsA/avatarCropper/index',
 	'back-top': 'pages/componentsB/backTop/index',
 	'badge': 'pages/componentsC/badge/index',
 	'button': 'pages/componentsA/button/index',
+	'buttonGroup': 'pages/componentsA/button/index',
 	'calendar': 'pages/componentsA/calendar/index',
 	'card': 'pages/componentsC/card/index',
 	'cell': 'pages/componentsC/cell/index',
+	'cellGroup': 'pages/componentsC/cell/index',
 	'checkbox': 'pages/componentsA/checkbox/index',
+	'checkbox-group': 'pages/componentsA/checkbox/index',
 	'collapse': 'pages/componentsC/collapse/index',
 	'color': 'pages/componentsC/color/index',
 	'color-picker': 'pages/componentsA/colorPicker/index',
+	'circle-progress': 'pages/componentsC/progress/index',
+	'color-picker-panel': 'pages/componentsA/colorPicker/index',
 	'count-down': 'pages/componentsC/countDown/index',
 	'count-to': 'pages/componentsC/countTo/index',
 	'datePicker': 'pages/componentsA/datePicker/index',
@@ -79,6 +85,7 @@ const ROUTE_MAP: Record<string, string> = {
 	'progress': 'pages/componentsC/progress/index',
 	'qrcode': 'pages/componentsC/qrcode/index',
 	'radio': 'pages/componentsA/radio/index',
+	'radio-group': 'pages/componentsA/radio/index',
 	'rate': 'pages/componentsA/rate/index',
 	'read-more': 'pages/componentsC/readMore/index',
 	'root-portal': 'pages/componentsB/rootPortal/index',
@@ -97,6 +104,10 @@ const ROUTE_MAP: Record<string, string> = {
 	'switch': 'pages/componentsA/switch/index',
 	'tabbar': 'pages/componentsB/tabbar/index',
 	'table': 'pages/componentsC/table/index',
+	'tableColumn': 'pages/componentsC/table/index',
+	'td': 'pages/componentsC/table/index',
+	'th': 'pages/componentsC/table/index',
+	'tr': 'pages/componentsC/table/index',
 	'tablePlus': 'pages/componentsC/table-plus/index',
 	'treeTable': 'pages/componentsC/tree-table/index',
 	'tabs': 'pages/componentsB/tabs/index',
@@ -108,6 +119,7 @@ const ROUTE_MAP: Record<string, string> = {
 	'timeSelect': 'pages/componentsA/time-select/index',
 	'top-tips': 'pages/componentsB/topTips/index',
 	'tour': 'pages/componentsB/tour/index',
+	'tourStep': 'pages/componentsB/tour/index',
 	'transfer': 'pages/componentsA/transfer/index',
 	'transition': 'pages/componentsB/transition/index',
 	'tree': 'pages/componentsC/tree/index',
@@ -116,10 +128,23 @@ const ROUTE_MAP: Record<string, string> = {
 	'verification-code': 'pages/componentsA/verificationCode/index',
 	'waterfall': 'pages/componentsC/waterfall/index',
 	'watermark': 'pages/componentsC/watermark/index',
+	'fileViewer': 'pages/componentsC/filePreview/index',
+	'mdInline': 'pages/componentsC/filePreview/index',
 	'toast': 'pages/componentsB/toast/index',
 	'tooltip': 'pages/componentsB/tooltip/index',
 	'subsection': 'pages/componentsB/subsection/index',
 	'config-provider': 'pages/componentsC/configProvider/index',
+}
+
+/** 演示页路径 → 主组件 key（反向映射；同页多 key 时取先注册的主组件，如 td/th/tr → table） */
+const ROUTE_TO_KEY: Record<string, string> = {}
+for (const [k, r] of Object.entries(ROUTE_MAP)) {
+	if (!(r in ROUTE_TO_KEY)) ROUTE_TO_KEY[r] = k
+}
+
+/** 反查：演示页路径（不含前导 #/ 与 query）→ 组件 key；无匹配返回 null */
+export function keyByRoute(route: string): string | null {
+	return ROUTE_TO_KEY[route] ?? null
 }
 
 /** 取组件演示页完整 URL；无映射返回 null（手机壳显示占位） */

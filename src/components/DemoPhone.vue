@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { computed, watch } from 'vue'
+import { computed, onBeforeUnmount, watch } from 'vue'
 import type { ComponentPublicInstance } from 'vue'
-import { demoUrl } from '@/data/demo-routes'
+import { useRouter } from 'vue-router'
+import { demoUrl, keyByRoute } from '@/data/demo-routes'
 
 const props = defineProps<{
 	/** 组件 key，用于解析演示页路由 */
@@ -10,9 +11,33 @@ const props = defineProps<{
 	bridgeProps?: Record<string, unknown>
 }>()
 
+const router = useRouter()
 const url = computed(() => demoUrl(props.componentKey))
 
 let frame: HTMLIFrameElement | null = null
+
+/** iframe 内演示页导航（返回 / 进入另一组件）→ 反查组件 key → 文档站路由跟随 */
+function onHashChange() {
+	let raw = ''
+	try {
+		raw = frame?.contentWindow?.location.hash ?? ''
+	} catch {
+		return // 外链演示站跨域时不可读 location，静默跳过
+	}
+	const route = raw.replace(/^#\/?/, '').split('?')[0]
+	if (!route) return
+	const key = keyByRoute(route)
+	if (key && key !== props.componentKey) router.push('/components/' + key)
+}
+
+function bindFrame() {
+	try {
+		frame?.contentWindow?.removeEventListener('hashchange', onHashChange)
+		frame?.contentWindow?.addEventListener('hashchange', onHashChange)
+	} catch {
+		/* 跨域时无法注入监听，忽略 */
+	}
+}
 
 function onFrame(el: Element | ComponentPublicInstance | null) {
 	frame = el instanceof HTMLIFrameElement ? el : null
@@ -40,7 +65,13 @@ watch(
 function onLoad() {
 	// 页面加载完成后立即下发一次当前参数
 	sendBridge()
+	// 监听 iframe 内 hash 路由变化：演示应用里返回 / 进别的组件时，文档站左侧同步跟随
+	bindFrame()
 }
+
+onBeforeUnmount(() => {
+	frame?.contentWindow?.removeEventListener('hashchange', onHashChange)
+})
 </script>
 
 <template>

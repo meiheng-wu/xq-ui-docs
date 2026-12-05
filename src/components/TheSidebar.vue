@@ -1,13 +1,15 @@
 <script setup lang="ts">
-import { ref, watch } from 'vue'
+import { nextTick, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { Menu, Search } from '@element-plus/icons-vue'
 import { docGroups } from '@/data/components'
 import { guideSections } from '@/data/guide'
+import { toolGroups, toolSections } from '@/data/tools'
 
 const route = useRoute()
 const keyword = ref('')
 const collapsed = ref(false)
+const sidebarEl = ref<HTMLElement | null>(null)
 
 watch(
 	() => route.params.name,
@@ -20,39 +22,106 @@ watch(
 function matches(title: string, kw: string) {
 	return title.toLowerCase().includes(kw.trim().toLowerCase())
 }
+
+/** 关键字过滤单个分组（标题或方法 key 命中即保留整组并过滤条目） */
+function filterGroup(items: { key: string; title: string }[], kw: string) {
+	if (!kw) return items
+	return items.filter((i) => matches(i.title, kw) || matches(i.key, kw))
+}
+
+/** 工具组是否有条目命中关键字 */
+function groupHit(items: { key: string; title: string }[], kw: string) {
+	if (!kw) return true
+	return items.some((i) => matches(i.title, kw) || matches(i.key, kw))
+}
+
+/** 高亮项滚入可视区：右侧内容切换（含上一篇/下一篇、直达链接）时左侧同步跟随 */
+function scrollActiveIntoView() {
+	nextTick(() => {
+		const container = sidebarEl.value
+		if (!container) return
+		const el = container.querySelector('.sidebar__item--active') as HTMLElement | null
+		if (!el) return
+		// 用 getBoundingClientRect 计算项相对滚动容器的位置，不依赖 offsetParent
+		const cRect = container.getBoundingClientRect()
+		const top = el.getBoundingClientRect().top - cRect.top + container.scrollTop
+		const bottom = top + el.offsetHeight
+		const viewTop = container.scrollTop
+		const viewBottom = viewTop + container.clientHeight
+		// 已在可视区内（留 8px 余量）则不动，避免每次点击都跳动
+		if (top >= viewTop + 8 && bottom <= viewBottom - 8) return
+		container.scrollTo({
+			top: top - container.clientHeight / 2 + el.offsetHeight / 2,
+			behavior: 'smooth',
+		})
+	})
+}
+
+// 组件页 / 指南页路由变化 + 首次进入（深链直达）都要跟随
+watch(() => [route.params.name, route.params.section], scrollActiveIntoView, { immediate: true })
+onMounted(scrollActiveIntoView)
 </script>
 
 <template>
-	<aside class="sidebar" :class="{ 'sidebar--collapsed': collapsed }">
+	<aside ref="sidebarEl" class="sidebar" :class="{ 'sidebar--collapsed': collapsed }">
 		<div class="sidebar__search">
 			<el-input v-model="keyword" placeholder="搜索文档" :prefix-icon="Search" clearable />
 		</div>
 		<nav class="sidebar__nav">
-			<!-- 接入指南（安装 / 平台 / 类型 / 国际化 / 主题） -->
-			<template v-if="!keyword || guideSections.some((s) => matches(s.title, keyword))">
-				<div class="sidebar__group">接入指南</div>
+			<!-- 工具页：左侧按分组列出每个导出方法，一方法一条目一详页 -->
+			<template v-if="route.name === 'tools'">
+				<div class="sidebar__group">速查</div>
 				<RouterLink
-					v-for="s in guideSections.filter((i) => !keyword || matches(i.title, keyword))"
-					:key="'guide-' + s.key"
+					v-for="s in toolSections.filter((i) => !keyword || matches(i.title, keyword))"
+					:key="'tools-xq-' + s.key"
 					class="sidebar__item"
 					:class="{ 'sidebar__item--active': route.params.section === s.key }"
-					:to="'/guide/' + s.key"
+					:to="'/tools/' + s.key"
 				>
 					{{ s.title }}
 				</RouterLink>
+				<template v-for="group in toolGroups" :key="group.key">
+					<template v-if="groupHit(group.items, keyword)">
+						<div class="sidebar__group">{{ group.name }}</div>
+						<RouterLink
+							v-for="item in filterGroup(group.items, keyword)"
+							:key="'tools-' + item.key"
+							class="sidebar__item"
+							:class="{ 'sidebar__item--active': route.params.section === item.key }"
+							:to="'/tools/' + item.key"
+						>
+							{{ item.title }}
+						</RouterLink>
+					</template>
+				</template>
 			</template>
-			<template v-for="group in docGroups" :key="group.name">
-				<template v-if="!keyword || group.items.some((i) => matches(i.title, keyword))">
-					<div class="sidebar__group">{{ group.name }}</div>
+			<template v-else>
+				<!-- 接入指南（安装 / 平台 / 类型 / 国际化 / 主题） -->
+				<template v-if="!keyword || guideSections.some((s) => matches(s.title, keyword))">
+					<div class="sidebar__group">接入指南</div>
 					<RouterLink
-						v-for="item in group.items.filter((i) => !keyword || matches(i.title, keyword))"
-						:key="item.key"
+						v-for="s in guideSections.filter((i) => !keyword || matches(i.title, keyword))"
+						:key="'guide-' + s.key"
 						class="sidebar__item"
-						:class="{ 'sidebar__item--active': route.params.name === item.key }"
-						:to="'/components/' + item.key"
+						:class="{ 'sidebar__item--active': route.params.section === s.key && route.name === 'guide' }"
+						:to="'/guide/' + s.key"
 					>
-						{{ item.title }}
+						{{ s.title }}
 					</RouterLink>
+				</template>
+				<template v-for="group in docGroups" :key="group.name">
+					<template v-if="!keyword || group.items.some((i) => matches(i.title, keyword))">
+						<div class="sidebar__group">{{ group.name }}</div>
+						<RouterLink
+							v-for="item in group.items.filter((i) => !keyword || matches(i.title, keyword))"
+							:key="item.key"
+							class="sidebar__item"
+							:class="{ 'sidebar__item--active': route.params.name === item.key }"
+							:to="'/components/' + item.key"
+						>
+							{{ item.title }}
+						</RouterLink>
+					</template>
 				</template>
 			</template>
 		</nav>

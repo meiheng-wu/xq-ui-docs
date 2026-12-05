@@ -1,13 +1,23 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
+import { useRoute } from 'vue-router'
 import { Sunny, Moon } from '@element-plus/icons-vue'
 
+const route = useRoute()
 const dark = ref(document.documentElement.classList.contains('dark'))
 
 function toggle() {
 	dark.value = !dark.value
 	document.documentElement.classList.toggle('dark', dark.value)
 }
+
+// 顶栏高亮跟随路由：/tools → 工具、/examples → 示例、其余（/、/components、/guide）→ 组件
+const activeKey = computed(() => {
+	const path = route.path
+	if (path.startsWith('/tools')) return 'tools'
+	if (path.startsWith('/examples')) return 'examples'
+	return 'components'
+})
 </script>
 
 <template>
@@ -23,10 +33,9 @@ function toggle() {
 				<span class="topbar__version">0.1.1</span>
 			</div>
 			<nav class="topbar__nav">
-				<a href="#/" class="topbar__link topbar__link--active">组件</a>
-				<a href="#/guide/install" class="topbar__link">指南</a>
-				<a href="#/tools/global" class="topbar__link">工具</a>
-				<a href="#/examples" class="topbar__link">示例</a>
+				<a href="#/" class="topbar__link" :class="{ 'topbar__link--active': activeKey === 'components' }">组件</a>
+				<a href="#/tools/global" class="topbar__link" :class="{ 'topbar__link--active': activeKey === 'tools' }">工具</a>
+				<a href="#/examples" class="topbar__link" :class="{ 'topbar__link--active': activeKey === 'examples' }">示例</a>
 			</nav>
 			<div class="topbar__spacer"></div>
 			<el-button

@@ -53,6 +53,11 @@ const ALIASES: Record<string, string> = {
 	// xq-form-control 是 xq-form-render 的内部零件，无独立演示，示例与 API 归到 formRender
 	'form-control': 'formRender',
 	formControl: 'formRender',
+	// xq-file-viewer / xq-md-inline 是 xq-file-preview 的查看层 / 行内渲染零件，示例归到 file-preview
+	'file-viewer': 'file-preview',
+	fileViewer: 'file-preview',
+	'md-inline': 'file-preview',
+	mdInline: 'file-preview',
 }
 
 /** 取某组件的用法示例；无演示源码的组件返回空数组 */
