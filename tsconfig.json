@@ -15,8 +15,8 @@
 		"baseUrl": ".",
 		"paths": {
 			"@/*": ["src/*"],
-			"@docs-data": ["../Xq UI X/common/docs.ts"],
-			"@components-config": ["../Xq UI X/common/components.config.ts"]
+			"@docs-data": ["src/data/vendor/docs.ts"],
+			"@components-config": ["src/data/vendor/components.config.ts"]
 		}
 	},
 	"include": ["src/**/*.ts", "src/**/*.vue"]

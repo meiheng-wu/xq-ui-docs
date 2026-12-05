@@ -4,13 +4,14 @@
 	"version": "0.1.0",
 	"type": "module",
 	"scripts": {
+		"sync-docs-data": "node scripts/sync-docs-data.mjs",
 		"copy-h5": "node scripts/copy-h5.mjs",
 		"gen-examples": "node scripts/gen-examples.mjs",
-		"predev": "node scripts/gen-examples.mjs && node scripts/copy-h5.mjs",
+		"predev": "node scripts/sync-docs-data.mjs && node scripts/gen-examples.mjs && node scripts/copy-h5.mjs",
 		"dev": "vite",
-		"prebuild": "node scripts/gen-examples.mjs && node scripts/copy-h5.mjs",
+		"prebuild": "node scripts/sync-docs-data.mjs && node scripts/gen-examples.mjs && node scripts/copy-h5.mjs",
 		"build": "vue-tsc --noEmit && vite build",
-		"prebuild:pages": "node scripts/gen-examples.mjs && node scripts/copy-h5.mjs",
+		"prebuild:pages": "node scripts/sync-docs-data.mjs && node scripts/gen-examples.mjs && node scripts/copy-h5.mjs",
 		"build:pages": "vue-tsc --noEmit && vite build --base=/xq-ui-docs/",
 		"preview": "vite preview"
 	},
