@@ -20,12 +20,13 @@ function toggle() {
 			<div class="topbar__brand" @click="$router?.push('/')">
 				<img src="/logo.svg" alt="logo" class="topbar__logo" />
 				<span class="topbar__name">Xq UI X</span>
-				<span class="topbar__version">0.2.0</span>
+				<span class="topbar__version">0.1.1</span>
 			</div>
 			<nav class="topbar__nav">
 				<a href="#/" class="topbar__link topbar__link--active">组件</a>
-				<a href="#/" class="topbar__link">工具</a>
-				<a href="#/" class="topbar__link">示例</a>
+				<a href="#/guide/install" class="topbar__link">指南</a>
+				<a href="#/tools/global" class="topbar__link">工具</a>
+				<a href="#/examples" class="topbar__link">示例</a>
 			</nav>
 			<div class="topbar__spacer"></div>
 			<el-button
