@@ -3,11 +3,13 @@ import DocLayout from '@/layouts/DocLayout.vue'
 import GuideLayout from '@/layouts/GuideLayout.vue'
 import ToolsLayout from '@/layouts/ToolsLayout.vue'
 import ExamplesLayout from '@/layouts/ExamplesLayout.vue'
+import { lastVisitOf, rememberVisit } from '@/utils/lastVisit'
 
-export default createRouter({
+const router = createRouter({
 	history: createWebHashHistory(),
 	routes: [
-		{ path: '/', redirect: '/components/alert-tips' },
+		// 根路径按板块恢复最近访问位置，无记录回落到指南「安装与接入」
+		{ path: '/', redirect: () => lastVisitOf('components') },
 		{
 			path: '/guide/:section',
 			name: 'guide',
@@ -22,7 +24,7 @@ export default createRouter({
 		},
 		{
 			path: '/tools',
-			redirect: '/tools/global',
+			redirect: () => lastVisitOf('tools'),
 		},
 		{
 			path: '/examples',
@@ -38,3 +40,10 @@ export default createRouter({
 		},
 	],
 })
+
+// 每次成功导航后记录路径，供顶栏「组件/工具」及 logo 回跳恢复最近访问条目
+router.afterEach((to) => {
+	rememberVisit(to.path)
+})
+
+export default router

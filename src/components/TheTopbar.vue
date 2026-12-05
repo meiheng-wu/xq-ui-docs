@@ -2,6 +2,7 @@
 import { computed, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import { Sunny, Moon } from '@element-plus/icons-vue'
+import { lastVisitOf } from '@/utils/lastVisit'
 
 const route = useRoute()
 const dark = ref(document.documentElement.classList.contains('dark'))
@@ -18,6 +19,10 @@ const activeKey = computed(() => {
 	if (path.startsWith('/examples')) return 'examples'
 	return 'components'
 })
+
+// 顶栏入口按板块恢复最近访问条目；无记录时组件回落到指南「安装与接入」
+const componentsHref = '#' + lastVisitOf('components')
+const toolsHref = '#' + lastVisitOf('tools')
 </script>
 
 <template>
@@ -27,14 +32,14 @@ const activeKey = computed(() => {
 			国际化文档同步上线
 		</div>
 		<div class="topbar__main">
-			<div class="topbar__brand" @click="$router?.push('/')">
+			<div class="topbar__brand" @click="$router?.push(lastVisitOf('components'))">
 				<img src="/logo.svg" alt="logo" class="topbar__logo" />
 				<span class="topbar__name">Xq UI X</span>
 				<span class="topbar__version">0.1.1</span>
 			</div>
 			<nav class="topbar__nav">
-				<a href="#/" class="topbar__link" :class="{ 'topbar__link--active': activeKey === 'components' }">组件</a>
-				<a href="#/tools/global" class="topbar__link" :class="{ 'topbar__link--active': activeKey === 'tools' }">工具</a>
+				<a :href="componentsHref" class="topbar__link" :class="{ 'topbar__link--active': activeKey === 'components' }">组件</a>
+				<a :href="toolsHref" class="topbar__link" :class="{ 'topbar__link--active': activeKey === 'tools' }">工具</a>
 				<a href="#/examples" class="topbar__link" :class="{ 'topbar__link--active': activeKey === 'examples' }">示例</a>
 			</nav>
 			<div class="topbar__spacer"></div>
