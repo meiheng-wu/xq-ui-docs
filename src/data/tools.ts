@@ -886,20 +886,41 @@ detectDelimiter('a;b\\tc')    // ';'（取出现次数最多的分隔符）`,
 			{
 				key: 'icon-names',
 				title: 'iconNames / getIconCode 图标查询',
-				summary: '内置图标子集的名称列表与码点映射（xq-icon 的 name 即此处名称）。',
-				signature: 'iconNames: XqIconName[]；getIconCode(name: string): string；iconCodes: Record<XqIconName, string>；ICON_FONT_FAMILY: string',
-				source: 'libs/icon/codes.ts',
+				summary: '内置图标子集的名称列表与码点映射（xq-icon 的 name 即此处名称），registerIcons / registerSvgIcons / registerIconFont 支持运行时接入外部图标（码点、SVG 源码、iconfont 字体包）。',
+				signature: 'iconNames: XqIconName[]；getIconCode(name: string): string；registerIcons(icons, options?)；registerSvgIcons(icons: XqSvgIcon[], options?: { customizableColors })；registerIconFont(options: XqIconFontOptions): string；resolveIcon(name): XqIconRecord | null；getIconFontFaceCss(): string；getIconFonts(): XqIconFontFace[]；getIconFontFamily(name): string；getAllIconNames(): string[]；resetIcons()；resetIconRegistry()；iconCodes: Record<XqIconName, string>；ICON_FONT_FAMILY: string',
+				source: 'libs/icon/codes.ts + libs/icon/registry.ts',
 				example: {
 					lang: 'ts',
-					code: `import { iconNames, getIconCode, iconCodes, ICON_FONT_FAMILY } from '@/uni_modules/xq-ui'
+					code: `import { iconNames, getIconCode, registerIcons, registerSvgIcons, registerIconFont, getAllIconNames, ICON_FONT_FAMILY } from '@/uni_modules/xq-ui'
 
-iconNames        // ['close','plus',...]（数组，非函数）
+iconNames             // ['close','plus',...]（内置清单，数组非函数）
 getIconCode('close')  // 字体码点
-iconCodes        // 全量 名 → 码点 表
-ICON_FONT_FAMILY // 图标字体族名`,
-				},
-				notes: ['字体已随库打包，无需业务引入；图标可视化清单见 Icon 组件文档页。'],
+iconCodes             // 全量 名 → 码点 表
+ICON_FONT_FAMILY      // 图标字体族名 xq-iconfont
+
+// 1) 逐个登记外部码点（第三方 iconfont 或新增码点），注册后 xq-icon 按 name 直接渲染
+registerIcons([
+  { name: 'level-high', unicode: '\\ue943', fontFamily: 'my-iconfont' },
+], { fontFamily: 'my-iconfont' })  // options.fontFamily 为批量缺省族名
+
+// 2) SVG 图标（iconfont.cn「SVG 下载」产物），color / type / 暗黑可重写填充色
+registerSvgIcons([
+  { name: 'svg-heart', svg: '<svg viewBox="0 0 1024 1024"><path d="..." /></svg>' },
+], { customizableColors: ['currentColor', '#000'] })
+
+// 3) iconfont 字体包整体接入（「Font class 下载」产物），自动注入 @font-face 并返回字体族名
+const family = registerIconFont({
+  src: '/static/iconfont.ttf',          // 字体文件放 static 目录或网络地址
+  codes: { 'if-rocket': 'e651' },       // 码点表来自 iconfont.css，支持 e651 / \\ue651 / &#xe651;
+})
+// App 端无 DOM：需把 getIconFontFaceCss() 样式写入 App.uvue（Web / 小程序自动注入）
+
+getAllIconNames()     // 内置 + 外部注册的动态清单
+resetIcons()          // 清空逐个登记（内置码点表不受影响）
+resetIconRegistry()   // 清空全部外部注册（SVG / 字体包 / @font-face）`,
 			},
+			notes: ['字体已随库打包，无需业务引入；解析优先级 SVG > 字体包 / 逐个登记 > 内置，后注册者覆盖同名图标；图标可视化清单见 Icon 组件文档页。'],
+		},
 			{
 				key: 'type2icon',
 				title: 'type2icon 图标映射',
