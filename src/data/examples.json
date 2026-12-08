@@ -346,6 +346,130 @@
 			]
 		}
 	],
+	"auto-complete": [
+		{
+			"id": "auto-complete-0",
+			"title": "基础用法",
+			"description": "fetch-suggestions 传静态数组，filter-locally 按输入过滤，点击建议项回填输入框",
+			"code": "<xq-auto-complete\r\n\tv-model=\"value1\"\r\n\t:fetch-suggestions=\"staticOptions\"\r\n\t:filter-locally=\"true\"\r\n\tplaceholder=\"输入 a / b 试试\"\r\n\t@select=\"onSelect\"\r\n\t@change=\"onChangeValue1\"\r\n/>\r\n<view class=\"demo-auto-complete__tip\">\r\n\t<xq-text :text=\"'当前值：' + (value1 === '' ? '（空）' : value1)\" size=\"sm\" color=\"#909399\" />\r\n</view>",
+			"codeLines": [
+				"\t\t\t<xq-auto-complete\r",
+				"\t\t\t\tv-model=\"value1\"\r",
+				"\t\t\t\t:fetch-suggestions=\"staticOptions\"\r",
+				"\t\t\t\t:filter-locally=\"true\"\r",
+				"\t\t\t\tplaceholder=\"输入 a / b 试试\"\r",
+				"\t\t\t\t@select=\"onSelect\"\r",
+				"\t\t\t\t@change=\"onChangeValue1\"\r",
+				"\t\t\t/>\r",
+				"\t\t\t<view class=\"demo-auto-complete__tip\">\r",
+				"\t\t\t\t<xq-text :text=\"'当前值：' + (value1 === '' ? '（空）' : value1)\" size=\"sm\" color=\"#909399\" />\r",
+				"\t\t\t</view>\r",
+				"\t\t</demo-section>\r"
+			]
+		},
+		{
+			"id": "auto-complete-1",
+			"title": "远程搜索",
+			"description": "fetch-suggestions 传函数（支持 Promise），debounce 防抖；无匹配时显示空态",
+			"code": "<xq-auto-complete\r\n\tv-model=\"value2\"\r\n\t:fetch-suggestions=\"remoteSearch\"\r\n\t:debounce=\"300\"\r\n\tplaceholder=\"输入任意关键词模拟远程搜索\"\r\n\t@fetch-start=\"onFetchStart\"\r\n\t@fetch-complete=\"onFetchComplete\"\r\n/>",
+			"codeLines": [
+				"\t\t\t<xq-auto-complete\r",
+				"\t\t\t\tv-model=\"value2\"\r",
+				"\t\t\t\t:fetch-suggestions=\"remoteSearch\"\r",
+				"\t\t\t\t:debounce=\"300\"\r",
+				"\t\t\t\tplaceholder=\"输入任意关键词模拟远程搜索\"\r",
+				"\t\t\t\t@fetch-start=\"onFetchStart\"\r",
+				"\t\t\t\t@fetch-complete=\"onFetchComplete\"\r",
+				"\t\t\t/>\r",
+				"\t\t</demo-section>\r"
+			]
+		},
+		{
+			"id": "auto-complete-2",
+			"title": "建议项禁用",
+			"description": "disabled 项置灰不可选",
+			"code": "<xq-auto-complete\r\n\tv-model=\"value3\"\r\n\t:fetch-suggestions=\"disabledOptions\"\r\n\t:filter-locally=\"true\"\r\n\tplaceholder=\"试试点击「 Paris 」\"\r\n/>",
+			"codeLines": [
+				"\t\t\t<xq-auto-complete\r",
+				"\t\t\t\tv-model=\"value3\"\r",
+				"\t\t\t\t:fetch-suggestions=\"disabledOptions\"\r",
+				"\t\t\t\t:filter-locally=\"true\"\r",
+				"\t\t\t\tplaceholder=\"试试点击「 Paris 」\"\r",
+				"\t\t\t/>\r",
+				"\t\t</demo-section>\r"
+			]
+		},
+		{
+			"id": "auto-complete-3",
+			"title": "自定义模板",
+			"description": "#option 插槽自定义建议项渲染",
+			"code": "<xq-auto-complete v-model=\"value4\" :fetch-suggestions=\"richOptions\" :filter-locally=\"true\" placeholder=\"搜索颜色\">\r\n\t<template #option=\"{ item }\">\r\n\t\t<view class=\"demo-auto-complete__item\">\r\n\t\t\t<view class=\"demo-auto-complete__dot\" :style=\"`background-color: ${(item as any).color || '#4080ff'};`\"></view>\r\n\t\t\t<text class=\"demo-auto-complete__item-label\">{{ item.label }}</text>\r\n\t\t\t<text class=\"demo-auto-complete__item-desc\">{{ (item as any).desc || '' }}</text>\r\n\t\t</view>\r\n\t</template>\r\n</xq-auto-complete>",
+			"codeLines": [
+				"\t\t\t<xq-auto-complete v-model=\"value4\" :fetch-suggestions=\"richOptions\" :filter-locally=\"true\" placeholder=\"搜索颜色\">\r",
+				"\t\t\t\t<template #option=\"{ item }\">\r",
+				"\t\t\t\t\t<view class=\"demo-auto-complete__item\">\r",
+				"\t\t\t\t\t\t<view class=\"demo-auto-complete__dot\" :style=\"`background-color: ${(item as any).color || '#4080ff'};`\"></view>\r",
+				"\t\t\t\t\t\t<text class=\"demo-auto-complete__item-label\">{{ item.label }}</text>\r",
+				"\t\t\t\t\t\t<text class=\"demo-auto-complete__item-desc\">{{ (item as any).desc || '' }}</text>\r",
+				"\t\t\t\t\t</view>\r",
+				"\t\t\t\t</template>\r",
+				"\t\t\t</xq-auto-complete>\r",
+				"\t\t</demo-section>\r"
+			]
+		},
+		{
+			"id": "auto-complete-4",
+			"title": "自定义空态",
+			"description": "#empty 插槽替换无匹配提示",
+			"code": "<xq-auto-complete v-model=\"value5\" :fetch-suggestions=\"staticOptions\" :filter-locally=\"true\" placeholder=\"输入不存在的关键词\">\r\n\t<template #empty>\r\n\t\t<view class=\"demo-auto-complete__empty\">\r\n\t\t\t<xq-text text=\"没有找到，换个词试试\" size=\"sm\" color=\"#fa5151\" />\r\n\t\t</view>\r\n\t</template>\r\n</xq-auto-complete>",
+			"codeLines": [
+				"\t\t\t<xq-auto-complete v-model=\"value5\" :fetch-suggestions=\"staticOptions\" :filter-locally=\"true\" placeholder=\"输入不存在的关键词\">\r",
+				"\t\t\t\t<template #empty>\r",
+				"\t\t\t\t\t<view class=\"demo-auto-complete__empty\">\r",
+				"\t\t\t\t\t\t<xq-text text=\"没有找到，换个词试试\" size=\"sm\" color=\"#fa5151\" />\r",
+				"\t\t\t\t\t</view>\r",
+				"\t\t\t\t</template>\r",
+				"\t\t\t</xq-auto-complete>\r",
+				"\t\t</demo-section>\r"
+			]
+		},
+		{
+			"id": "auto-complete-5",
+			"title": "尺寸与边框",
+			"description": "size 三档 + border 三种边框形态",
+			"code": "<xq-auto-complete v-model=\"value6\" :fetch-suggestions=\"staticOptions\" :filter-locally=\"true\" size=\"small\" placeholder=\"small 32px\" custom-style=\"margin-bottom: 8px\" />\r\n<xq-auto-complete v-model=\"value6\" :fetch-suggestions=\"staticOptions\" :filter-locally=\"true\" size=\"normal\" placeholder=\"normal 40px\" custom-style=\"margin-bottom: 8px\" />\r\n<xq-auto-complete v-model=\"value6\" :fetch-suggestions=\"staticOptions\" :filter-locally=\"true\" size=\"large\" placeholder=\"large 44px\" custom-style=\"margin-bottom: 8px\" />\r\n<xq-auto-complete v-model=\"value6\" :fetch-suggestions=\"staticOptions\" :filter-locally=\"true\" border=\"underline\" placeholder=\"underline 下划线\" custom-style=\"margin-bottom: 8px\" />\r\n<xq-auto-complete v-model=\"value6\" :fetch-suggestions=\"staticOptions\" :filter-locally=\"true\" border=\"none\" placeholder=\"none 无边框\" />",
+			"codeLines": [
+				"\t\t\t<xq-auto-complete v-model=\"value6\" :fetch-suggestions=\"staticOptions\" :filter-locally=\"true\" size=\"small\" placeholder=\"small 32px\" custom-style=\"margin-bottom: 8px\" />\r",
+				"\t\t\t<xq-auto-complete v-model=\"value6\" :fetch-suggestions=\"staticOptions\" :filter-locally=\"true\" size=\"normal\" placeholder=\"normal 40px\" custom-style=\"margin-bottom: 8px\" />\r",
+				"\t\t\t<xq-auto-complete v-model=\"value6\" :fetch-suggestions=\"staticOptions\" :filter-locally=\"true\" size=\"large\" placeholder=\"large 44px\" custom-style=\"margin-bottom: 8px\" />\r",
+				"\t\t\t<xq-auto-complete v-model=\"value6\" :fetch-suggestions=\"staticOptions\" :filter-locally=\"true\" border=\"underline\" placeholder=\"underline 下划线\" custom-style=\"margin-bottom: 8px\" />\r",
+				"\t\t\t<xq-auto-complete v-model=\"value6\" :fetch-suggestions=\"staticOptions\" :filter-locally=\"true\" border=\"none\" placeholder=\"none 无边框\" />\r",
+				"\t\t</demo-section>\r"
+			]
+		},
+		{
+			"id": "auto-complete-6",
+			"title": "清除与禁用",
+			"description": "clearable 聚焦有内容时显示清除控件；disabled 整体禁用",
+			"code": "<xq-auto-complete v-model=\"value7\" :fetch-suggestions=\"staticOptions\" :filter-locally=\"true\" :clearable=\"true\" placeholder=\"输入后点 ✕ 清空\" custom-style=\"margin-bottom: 8px\" @clear=\"onClear\" />\r\n<xq-auto-complete :model-value=\"'不可编辑'\" :fetch-suggestions=\"staticOptions\" disabled placeholder=\"禁用状态\" />",
+			"codeLines": [
+				"\t\t\t<xq-auto-complete v-model=\"value7\" :fetch-suggestions=\"staticOptions\" :filter-locally=\"true\" :clearable=\"true\" placeholder=\"输入后点 ✕ 清空\" custom-style=\"margin-bottom: 8px\" @clear=\"onClear\" />\r",
+				"\t\t\t<xq-auto-complete :model-value=\"'不可编辑'\" :fetch-suggestions=\"staticOptions\" disabled placeholder=\"禁用状态\" />\r",
+				"\t\t</demo-section>\r"
+			]
+		},
+		{
+			"id": "auto-complete-7",
+			"title": "弹出方向",
+			"description": "placement：auto 自动适配（默认）/ bottom 固定下方 / top 固定上方",
+			"code": "<xq-auto-complete v-model=\"value8\" :fetch-suggestions=\"staticOptions\" :filter-locally=\"true\" placement=\"bottom\" placeholder=\"固定下方弹出\" custom-style=\"margin-bottom: 8px\" />\r\n<xq-auto-complete v-model=\"value8\" :fetch-suggestions=\"staticOptions\" :filter-locally=\"true\" placement=\"top\" placeholder=\"固定上方弹出\" />",
+			"codeLines": [
+				"\t\t\t<xq-auto-complete v-model=\"value8\" :fetch-suggestions=\"staticOptions\" :filter-locally=\"true\" placement=\"bottom\" placeholder=\"固定下方弹出\" custom-style=\"margin-bottom: 8px\" />\r",
+				"\t\t\t<xq-auto-complete v-model=\"value8\" :fetch-suggestions=\"staticOptions\" :filter-locally=\"true\" placement=\"top\" placeholder=\"固定上方弹出\" />\r",
+				"\t\t</demo-section>\r"
+			]
+		}
+	],
 	"avatar": [
 		{
 			"id": "avatar-0",
@@ -3964,6 +4088,51 @@
 		},
 		{
 			"id": "icon-6",
+			"title": "外部图标注册",
+			"description": "`registerIcons 运行时注册后即可按名使用：${registeredNames.join(' / ')}`",
+			"code": "<view class=\"demo-icon__row\">\r\n\t<xq-icon v-for=\"n in registeredNames\" :key=\"n\" :name=\"n\" :size=\"24\" color=\"primary\" custom-style=\"margin-right: 16px\" />\r\n</view>",
+			"codeLines": [
+				"\t\t\t<view class=\"demo-icon__row\">\r",
+				"\t\t\t\t<xq-icon v-for=\"n in registeredNames\" :key=\"n\" :name=\"n\" :size=\"24\" color=\"primary\" custom-style=\"margin-right: 16px\" />\r",
+				"\t\t\t</view>\r",
+				"\t\t</demo-section>\r"
+			]
+		},
+		{
+			"id": "icon-7",
+			"title": "SVG 图标",
+			"description": "`registerSvgIcons 注册外部 SVG 源码，颜色跟随 color / type 与暗黑模式：${svgNames.join(' / ')}`",
+			"code": "<view class=\"demo-icon__row\">\r\n\t<xq-icon v-for=\"n in svgNames\" :key=\"n\" :name=\"n\" :size=\"24\" color=\"primary\" custom-style=\"margin-right: 16px\" />\r\n</view>\r\n<view class=\"demo-icon__row demo-icon__row-gap\">\r\n\t<xq-icon name=\"svg-heart\" :size=\"24\" color=\"#fa5151\" custom-style=\"margin-right: 16px\" />\r\n\t<xq-icon name=\"svg-star\" :size=\"24\" type=\"warning\" custom-style=\"margin-right: 16px\" />\r\n\t<xq-icon name=\"svg-check\" :size=\"24\" type=\"success\" />\r\n</view>",
+			"codeLines": [
+				"\t\t\t<view class=\"demo-icon__row\">\r",
+				"\t\t\t\t<xq-icon v-for=\"n in svgNames\" :key=\"n\" :name=\"n\" :size=\"24\" color=\"primary\" custom-style=\"margin-right: 16px\" />\r",
+				"\t\t\t</view>\r",
+				"\t\t\t<view class=\"demo-icon__row demo-icon__row-gap\">\r",
+				"\t\t\t\t<xq-icon name=\"svg-heart\" :size=\"24\" color=\"#fa5151\" custom-style=\"margin-right: 16px\" />\r",
+				"\t\t\t\t<xq-icon name=\"svg-star\" :size=\"24\" type=\"warning\" custom-style=\"margin-right: 16px\" />\r",
+				"\t\t\t\t<xq-icon name=\"svg-check\" :size=\"24\" type=\"success\" />\r",
+				"\t\t\t</view>\r",
+				"\t\t</demo-section>\r"
+			]
+		},
+		{
+			"id": "icon-8",
+			"title": "iconfont 字体包",
+			"description": "`registerIconFont 接入 /static/iconfont.ttf，自动注入 @font-face（字体族 ${iconFontFamily}），App 端需把 getIconFontFaceCss() 写入 App.uvue`",
+			"code": "<view class=\"demo-icon__row\">\r\n\t<xq-icon v-for=\"n in fontPackNames\" :key=\"n\" :name=\"n\" :size=\"24\" color=\"#606266\" custom-style=\"margin-right: 16px\" />\r\n</view>\r\n<view class=\"demo-icon__row demo-icon__row-gap\">\r\n\t<xq-icon name=\"if-rocket\" :size=\"24\" color=\"primary\" custom-style=\"margin-right: 16px\" />\r\n\t<xq-icon name=\"if-sparkles\" :size=\"24\" type=\"warning\" />\r\n</view>",
+			"codeLines": [
+				"\t\t\t<view class=\"demo-icon__row\">\r",
+				"\t\t\t\t<xq-icon v-for=\"n in fontPackNames\" :key=\"n\" :name=\"n\" :size=\"24\" color=\"#606266\" custom-style=\"margin-right: 16px\" />\r",
+				"\t\t\t</view>\r",
+				"\t\t\t<view class=\"demo-icon__row demo-icon__row-gap\">\r",
+				"\t\t\t\t<xq-icon name=\"if-rocket\" :size=\"24\" color=\"primary\" custom-style=\"margin-right: 16px\" />\r",
+				"\t\t\t\t<xq-icon name=\"if-sparkles\" :size=\"24\" type=\"warning\" />\r",
+				"\t\t\t</view>\r",
+				"\t\t</demo-section>\r"
+			]
+		},
+		{
+			"id": "icon-9",
 			"title": "事件",
 			"description": "click 点击触发，touchstart 触摸触发",
 			"code": "<view class=\"demo-icon__row\">\r\n\t<xq-icon name=\"heart\" :size=\"32\" color=\"primary\" custom-style=\"margin-right: 24px\" @click=\"onClick\" />\r\n\t<xq-icon name=\"bell\" :size=\"32\" color=\"primary\" @touchstart=\"onTouchstart\" />\r\n</view>",
@@ -3973,6 +4142,110 @@
 				"\t\t\t\t<xq-icon name=\"bell\" :size=\"32\" color=\"primary\" @touchstart=\"onTouchstart\" />\r",
 				"\t\t\t</view>\r",
 				"\t\t</demo-section>\r"
+			]
+		}
+	],
+	"idcard-upload": [
+		{
+			"id": "idcard-upload-0",
+			"title": "基础用法",
+			"description": "点击对应面拍照或从相册选择；不传 action 仅本地预览，v-model 拿到正反面文件",
+			"code": "<xq-idcard-upload v-model=\"basicValue\" @change=\"onChange\" @remove=\"onRemove\" @preview=\"onPreview\" />\n<view class=\"demo-idcard-upload__tip\">\n\t<xq-text :text=\"summary(basicValue)\" size=\"sm\" color=\"#909399\" />\n</view>",
+			"codeLines": [
+				"\t\t\t<xq-idcard-upload v-model=\"basicValue\" @change=\"onChange\" @remove=\"onRemove\" @preview=\"onPreview\" />",
+				"\t\t\t<view class=\"demo-idcard-upload__tip\">",
+				"\t\t\t\t<xq-text :text=\"summary(basicValue)\" size=\"sm\" color=\"#909399\" />",
+				"\t\t\t</view>",
+				"\t\t</demo-section>"
+			]
+		},
+		{
+			"id": "idcard-upload-1",
+			"title": "仅拍照",
+			"description": "source 为 camera 时只能拍照，不能从相册选择；适合实名认证场景",
+			"code": "<xq-idcard-upload v-model=\"cameraValue\" source=\"camera\" tips=\"请确保身份证四角完整、文字清晰、无反光\" />",
+			"codeLines": [
+				"\t\t\t<xq-idcard-upload v-model=\"cameraValue\" source=\"camera\" tips=\"请确保身份证四角完整、文字清晰、无反光\" />",
+				"\t\t</demo-section>"
+			]
+		},
+		{
+			"id": "idcard-upload-2",
+			"title": "自定义文案与尺寸",
+			"description": "front-text / back-text 自定义面名，tips 底部提示，card-height 调整卡片高度（宽度按 1.58:1 自动计算）",
+			"code": "<xq-idcard-upload\n\tv-model=\"styleValue\"\n\tfront-text=\"身份证正面\"\n\tback-text=\"身份证反面\"\n\ttips=\"请上传清晰的身份证照片，支持 JPG / PNG 格式\"\n\t:card-height=\"88\"\n/>",
+			"codeLines": [
+				"\t\t\t<xq-idcard-upload",
+				"\t\t\t\tv-model=\"styleValue\"",
+				"\t\t\t\tfront-text=\"身份证正面\"",
+				"\t\t\t\tback-text=\"身份证反面\"",
+				"\t\t\t\ttips=\"请上传清晰的身份证照片，支持 JPG / PNG 格式\"",
+				"\t\t\t\t:card-height=\"88\"",
+				"\t\t\t/>",
+				"\t\t</demo-section>"
+			]
+		},
+		{
+			"id": "idcard-upload-3",
+			"title": "上传前拦截",
+			"description": "before-upload 返回 false 阻止入列：演示拦截大于 1MB 的图片，并提示是哪一面",
+			"code": "<xq-idcard-upload v-model=\"hookValue\" :before-upload=\"beforeUpload\" />",
+			"codeLines": [
+				"\t\t\t<xq-idcard-upload v-model=\"hookValue\" :before-upload=\"beforeUpload\" />",
+				"\t\t</demo-section>"
+			]
+		},
+		{
+			"id": "idcard-upload-4",
+			"title": "删除前确认",
+			"description": "before-remove 返回 false 阻止删除：演示正面不可删除",
+			"code": "<xq-idcard-upload v-model=\"removeValue\" :before-remove=\"beforeRemove\" />",
+			"codeLines": [
+				"\t\t\t<xq-idcard-upload v-model=\"removeValue\" :before-remove=\"beforeRemove\" />",
+				"\t\t</demo-section>"
+			]
+		},
+		{
+			"id": "idcard-upload-5",
+			"title": "手动上传",
+			"description": "auto-upload 为 false 时停在待上传，调 submit() 开始上传，clear() 清空",
+			"code": "<xq-idcard-upload\n\tref=\"manualRef\"\n\tv-model=\"manualValue\"\n\t:auto-upload=\"false\"\n\taction=\"https://example.com/upload\"\n/>\n<view class=\"demo-idcard-upload__btns\">\n\t<xq-button size=\"small\" @click=\"onSubmit\">上传到服务器</xq-button>\n\t<xq-button size=\"small\" type=\"info\" plain @click=\"onClear\">清空</xq-button>\n\t<xq-button size=\"small\" type=\"warning\" plain @click=\"onAbort\">取消上传</xq-button>\n</view>",
+			"codeLines": [
+				"\t\t\t<xq-idcard-upload",
+				"\t\t\t\tref=\"manualRef\"",
+				"\t\t\t\tv-model=\"manualValue\"",
+				"\t\t\t\t:auto-upload=\"false\"",
+				"\t\t\t\taction=\"https://example.com/upload\"",
+				"\t\t\t/>",
+				"\t\t\t<view class=\"demo-idcard-upload__btns\">",
+				"\t\t\t\t<xq-button size=\"small\" @click=\"onSubmit\">上传到服务器</xq-button>",
+				"\t\t\t\t<xq-button size=\"small\" type=\"info\" plain @click=\"onClear\">清空</xq-button>",
+				"\t\t\t\t<xq-button size=\"small\" type=\"warning\" plain @click=\"onAbort\">取消上传</xq-button>",
+				"\t\t\t</view>",
+				"\t\t</demo-section>"
+			]
+		},
+		{
+			"id": "idcard-upload-6",
+			"title": "自定义上传",
+			"description": "http-request 覆盖默认上传：可拿到 side 区分正反面，模拟 1 秒后成功",
+			"code": "<xq-idcard-upload v-model=\"customValue\" :http-request=\"mockRequest\" />",
+			"codeLines": [
+				"\t\t\t<xq-idcard-upload v-model=\"customValue\" :http-request=\"mockRequest\" />",
+				"\t\t</demo-section>"
+			]
+		},
+		{
+			"id": "idcard-upload-7",
+			"title": "预置与禁用",
+			"description": "model-value 预置已上传图片（status 默认 success），disabled 隐藏删除入口且点击无效",
+			"code": "<xq-idcard-upload v-model=\"presetValue\" :disabled=\"presetDisabled\" />\n<view class=\"demo-idcard-upload__btns\">\n\t<xq-button size=\"small\" plain @click=\"toggleDisabled\">{{ presetDisabled ? '解除禁用' : '禁用' }}</xq-button>\n</view>",
+			"codeLines": [
+				"\t\t\t<xq-idcard-upload v-model=\"presetValue\" :disabled=\"presetDisabled\" />",
+				"\t\t\t<view class=\"demo-idcard-upload__btns\">",
+				"\t\t\t\t<xq-button size=\"small\" plain @click=\"toggleDisabled\">{{ presetDisabled ? '解除禁用' : '禁用' }}</xq-button>",
+				"\t\t\t</view>",
+				"\t\t</demo-section>"
 			]
 		}
 	],
@@ -5009,6 +5282,98 @@
 				"\t\t\t<xq-button block plain @click=\"openDemo('icon')\">仅图标弹层</xq-button>\r",
 				"\t\t\t<xq-loading-popup :show=\"demo4 === 'icon'\" type=\"dots\" />\r",
 				"\t\t</demo-section>\r"
+			]
+		}
+	],
+	"loadmore": [
+		{
+			"id": "loadmore-0",
+			"title": "三种状态",
+			"description": "status 切换 loadmore（加载更多）/ loading（加载中）/ nomore（没有更多了），文案走内置 i18n",
+			"code": "<view class=\"demo-loadmore__group\">\n\t<xq-loadmore status=\"loadmore\" />\n\t<xq-loadmore status=\"loading\" />\n\t<xq-loadmore status=\"nomore\" />\n</view>",
+			"codeLines": [
+				"\t\t\t<view class=\"demo-loadmore__group\">",
+				"\t\t\t\t<xq-loadmore status=\"loadmore\" />",
+				"\t\t\t\t<xq-loadmore status=\"loading\" />",
+				"\t\t\t\t<xq-loadmore status=\"nomore\" />",
+				"\t\t\t</view>",
+				"\t\t</demo-section>"
+			]
+		},
+		{
+			"id": "loadmore-1",
+			"title": "触底自动加载",
+			"description": "scroll-view 滚动到底部触发 loadmore，模拟请求 1 秒后追加数据，第 3 页后没有更多",
+			"code": "<scroll-view class=\"demo-loadmore__scroll\" scroll-y @scrolltolower=\"onReachBottom\">\n\t<view v-for=\"(item, idx) in list\" :key=\"idx\" class=\"demo-loadmore__item\">\n\t\t<text class=\"demo-loadmore__item-text\">列表项 {{ item }}</text>\n\t</view>\n\t<xq-loadmore ref=\"scrollRef\" v-model:status=\"status\" @loadmore=\"onLoadmore\" />\n</scroll-view>",
+			"codeLines": [
+				"\t\t\t<scroll-view class=\"demo-loadmore__scroll\" scroll-y @scrolltolower=\"onReachBottom\">",
+				"\t\t\t\t<view v-for=\"(item, idx) in list\" :key=\"idx\" class=\"demo-loadmore__item\">",
+				"\t\t\t\t\t<text class=\"demo-loadmore__item-text\">列表项 {{ item }}</text>",
+				"\t\t\t\t</view>",
+				"\t\t\t\t<xq-loadmore ref=\"scrollRef\" v-model:status=\"status\" @loadmore=\"onLoadmore\" />",
+				"\t\t\t</scroll-view>",
+				"\t\t</demo-section>"
+			]
+		},
+		{
+			"id": "loadmore-2",
+			"title": "点击加载",
+			"description": "auto-loading=false 时不自动切到 loading，由业务决定何时切换；点击区域触发 loadmore 事件",
+			"code": "<view class=\"demo-loadmore__group\">\n\t<xq-loadmore :auto-loading=\"false\" :status=\"clickStatus\" @loadmore=\"onClickLoad\" />\n</view>\n<view class=\"demo-loadmore__tip\">\n\t<xq-text :text=\"clickLog\" size=\"sm\" color=\"#909399\" />\n</view>",
+			"codeLines": [
+				"\t\t\t<view class=\"demo-loadmore__group\">",
+				"\t\t\t\t<xq-loadmore :auto-loading=\"false\" :status=\"clickStatus\" @loadmore=\"onClickLoad\" />",
+				"\t\t\t</view>",
+				"\t\t\t<view class=\"demo-loadmore__tip\">",
+				"\t\t\t\t<xq-text :text=\"clickLog\" size=\"sm\" color=\"#909399\" />",
+				"\t\t\t</view>",
+				"\t\t</demo-section>"
+			]
+		},
+		{
+			"id": "loadmore-3",
+			"title": "自定义文案",
+			"description": "loadmore-text / loading-text / nomore-text 覆盖内置文案",
+			"code": "<view class=\"demo-loadmore__group\">\n\t<xq-loadmore status=\"loadmore\" loadmore-text=\"点击查看更多商品\" />\n\t<xq-loadmore status=\"loading\" loading-text=\"正在为你加载…\" />\n\t<xq-loadmore status=\"nomore\" nomore-text=\"已经到底啦\" />\n</view>",
+			"codeLines": [
+				"\t\t\t<view class=\"demo-loadmore__group\">",
+				"\t\t\t\t<xq-loadmore status=\"loadmore\" loadmore-text=\"点击查看更多商品\" />",
+				"\t\t\t\t<xq-loadmore status=\"loading\" loading-text=\"正在为你加载…\" />",
+				"\t\t\t\t<xq-loadmore status=\"nomore\" nomore-text=\"已经到底啦\" />",
+				"\t\t\t</view>",
+				"\t\t</demo-section>"
+			]
+		},
+		{
+			"id": "loadmore-4",
+			"title": "样式定制",
+			"description": "font-size / text-color / icon-color / icon-size / height 精调",
+			"code": "<view class=\"demo-loadmore__group\">\n\t<xq-loadmore status=\"loadmore\" text-color=\"primary\" font-size=\"16\" />\n\t<xq-loadmore status=\"loading\" text-color=\"error\" icon-color=\"error\" :icon-size=\"20\" :height=\"40\" />\n\t<xq-loadmore status=\"nomore\" text-color=\"#c0c4cc\" font-size=\"12\" />\n</view>",
+			"codeLines": [
+				"\t\t\t<view class=\"demo-loadmore__group\">",
+				"\t\t\t\t<xq-loadmore status=\"loadmore\" text-color=\"primary\" font-size=\"16\" />",
+				"\t\t\t\t<xq-loadmore status=\"loading\" text-color=\"error\" icon-color=\"error\" :icon-size=\"20\" :height=\"40\" />",
+				"\t\t\t\t<xq-loadmore status=\"nomore\" text-color=\"#c0c4cc\" font-size=\"12\" />",
+				"\t\t\t</view>",
+				"\t\t</demo-section>"
+			]
+		},
+		{
+			"id": "loadmore-5",
+			"title": "自定义内容",
+			"description": "default 插槽完全替换状态文案，例如加一条分隔线",
+			"code": "<view class=\"demo-loadmore__group\">\n\t<xq-loadmore status=\"nomore\">\n\t\t<view class=\"demo-loadmore__end\">\n\t\t\t<view class=\"demo-loadmore__line\"></view>\n\t\t\t<text class=\"demo-loadmore__end-text\">到底了，去看看别的</text>\n\t\t\t<view class=\"demo-loadmore__line\"></view>\n\t\t</view>\n\t</xq-loadmore>\n</view>",
+			"codeLines": [
+				"\t\t\t<view class=\"demo-loadmore__group\">",
+				"\t\t\t\t<xq-loadmore status=\"nomore\">",
+				"\t\t\t\t\t<view class=\"demo-loadmore__end\">",
+				"\t\t\t\t\t\t<view class=\"demo-loadmore__line\"></view>",
+				"\t\t\t\t\t\t<text class=\"demo-loadmore__end-text\">到底了，去看看别的</text>",
+				"\t\t\t\t\t\t<view class=\"demo-loadmore__line\"></view>",
+				"\t\t\t\t\t</view>",
+				"\t\t\t\t</xq-loadmore>",
+				"\t\t\t</view>",
+				"\t\t</demo-section>"
 			]
 		}
 	],
@@ -6050,6 +6415,28 @@
 		},
 		{
 			"id": "picker-4",
+			"title": "省市区联动（内置数据包）",
+			"description": "buildRegionColumns 直接产省/市/区级联列（value=区划编码），findRegionIndices 按编码回显；可切两级 / 三级",
+			"code": "<view class=\"demo-picker__region-bar\">\r\n\t<xq-subsection v-model=\"regionLevelIndex\" :list=\"regionLevelList\" size=\"small\" @change=\"onRegionLevelChange\" />\r\n</view>\r\n<xq-button size=\"small\" shape=\"round\" text-value=\"打开省市区选择器\" custom-style=\"margin-bottom: 8px\" @click=\"showRegion = true\" />\r\n<xq-text v-if=\"regionResult !== ''\" :text=\"regionResult\" size=\"sm\" color=\"#909399\" />\r\n<xq-picker\r\n\tv-model=\"showRegion\"\r\n\tmode=\"cascade\"\r\n\t:columns=\"regionColumns\"\r\n\t:default-index=\"regionDefaultIndex\"\r\n\ttitle=\"选择省市区\"\r\n\t@confirm=\"onRegionConfirm\"\r\n/>",
+			"codeLines": [
+				"\t\t\t<view class=\"demo-picker__region-bar\">\r",
+				"\t\t\t\t<xq-subsection v-model=\"regionLevelIndex\" :list=\"regionLevelList\" size=\"small\" @change=\"onRegionLevelChange\" />\r",
+				"\t\t\t</view>\r",
+				"\t\t\t<xq-button size=\"small\" shape=\"round\" text-value=\"打开省市区选择器\" custom-style=\"margin-bottom: 8px\" @click=\"showRegion = true\" />\r",
+				"\t\t\t<xq-text v-if=\"regionResult !== ''\" :text=\"regionResult\" size=\"sm\" color=\"#909399\" />\r",
+				"\t\t\t<xq-picker\r",
+				"\t\t\t\tv-model=\"showRegion\"\r",
+				"\t\t\t\tmode=\"cascade\"\r",
+				"\t\t\t\t:columns=\"regionColumns\"\r",
+				"\t\t\t\t:default-index=\"regionDefaultIndex\"\r",
+				"\t\t\t\ttitle=\"选择省市区\"\r",
+				"\t\t\t\t@confirm=\"onRegionConfirm\"\r",
+				"\t\t\t/>\r",
+				"\t\t</demo-section>\r"
+			]
+		},
+		{
+			"id": "picker-5",
 			"title": "每行文字对齐",
 			"description": "itemAlign 支持 left / center / right，默认居中；inline 模式直接嵌入页面流方便对比",
 			"code": "<view class=\"demo-picker__align-item\">\r\n\t<xq-text text=\"item-align=left\" size=\"sm\" color=\"#909399\" custom-style=\"margin-bottom: 4px\" />\r\n\t<xq-picker mode=\"selector\" :columns=\"alignColumns\" item-align=\"left\" inline />\r\n</view>\r\n<view class=\"demo-picker__align-item\">\r\n\t<xq-text text=\"item-align=center（默认）\" size=\"sm\" color=\"#909399\" custom-style=\"margin-bottom: 4px\" />\r\n\t<xq-picker mode=\"selector\" :columns=\"alignColumns\" item-align=\"center\" inline />\r\n</view>\r\n<view class=\"demo-picker__align-item\">\r\n\t<xq-text text=\"item-align=right\" size=\"sm\" color=\"#909399\" custom-style=\"margin-bottom: 4px\" />\r\n\t<xq-picker mode=\"selector\" :columns=\"alignColumns\" item-align=\"right\" inline />\r\n</view>",
@@ -6070,7 +6457,7 @@
 			]
 		},
 		{
-			"id": "picker-5",
+			"id": "picker-6",
 			"title": "自定义样式",
 			"description": "cancelColor / confirmColor / titleColor / itemColor / itemFontSize / itemHeight / 各分区 customStyle 与指示器样式",
 			"code": "<xq-button size=\"small\" shape=\"round\" text-value=\"打开自定义样式选择器\" custom-style=\"margin-bottom: 8px\" @click=\"show4 = true\" />\r\n<xq-text v-if=\"result4 !== ''\" :text=\"result4\" size=\"sm\" color=\"#909399\" />\r\n<xq-picker\r\n\tv-model=\"show4\"\r\n\tmode=\"selector\"\r\n\t:columns=\"styleColumns\"\r\n\t:default-index=\"[1]\"\r\n\ttitle=\"自定义颜色\"\r\n\tcancel-color=\"#909399\"\r\n\tconfirm-color=\"#fa3534\"\r\n\ttitle-color=\"#fa3534\"\r\n\titem-color=\"#5a6c7d\"\r\n\titem-font-size=\"16\"\r\n\t:item-height=\"44\"\r\n\t:visible-count=\"4\"\r\n\ttoolbar-custom-style=\"background-color: #fff7f0;\"\r\n\tview-custom-style=\"background-color: #fffaf5;\"\r\n\tindicator-custom-style=\"background-color: rgba(250, 53, 52, 0.08); border-radius: 8px;\"\r\n/>",
@@ -6098,7 +6485,7 @@
 			]
 		},
 		{
-			"id": "picker-6",
+			"id": "picker-7",
 			"title": "事件与遮罩",
 			"description": "change 滚动即触发；mask-close-able=false 时点遮罩不关闭，只能走取消 / 确认",
 			"code": "<xq-button size=\"small\" shape=\"round\" text-value=\"打开选择器\" custom-style=\"margin-bottom: 8px\" @click=\"show5 = true\" />\r\n<xq-text v-if=\"eventTip !== ''\" :text=\"eventTip\" size=\"sm\" color=\"#909399\" />\r\n<xq-picker\r\n\tv-model=\"show5\"\r\n\tmode=\"selector\"\r\n\t:columns=\"singleColumns\"\r\n\ttitle=\"事件演示\"\r\n\t@change=\"onChange\"\r\n\t@confirm=\"onConfirm5\"\r\n\t@cancel=\"onCancel\"\r\n/>",
@@ -6339,6 +6726,64 @@
 		},
 		{
 			"id": "popup-1",
+			"title": "EP 式抽屉 title / size",
+			"description": "对齐 Element Plus Drawer 语义：title 出标题头（closeable 时关闭图标移入标题行内），size 档位 small 25% / normal 50% / large 75% 只作用于 left/right 抽屉，width / length 显式传值时优先",
+			"code": "<text class=\"demo-popup__label\">size 档位</text>\r\n<view class=\"demo-popup__btn-wrap\">\r\n\t<xq-button\r\n\t\tv-for=\"(item, index) in drawerSizes\"\r\n\t\t:key=\"index\"\r\n\t\t:type=\"drawerSize === item.value ? 'primary' : 'default'\"\r\n\t\tsize=\"small\"\r\n\t\tcustom-class=\"demo-popup__btn-item\"\r\n\t\t:text-value=\"item.label\"\r\n\t\t@click=\"drawerSize = item.value\"\r\n\t/>\r\n</view>\r\n<view class=\"demo-popup__btn-wrap demo-popup__btn-wrap--first\">\r\n\t<xq-button type=\"primary\" custom-class=\"demo-popup__btn-item\" text-value=\"左侧抽屉（title + size）\" @click=\"drawerShow = true\" />\r\n\t<xq-button type=\"primary\" custom-class=\"demo-popup__btn-item\" text-value=\"右侧抽屉（title 插槽）\" @click=\"drawerSlotShow = true\" />\r\n</view>\r\n<xq-popup v-model:show=\"drawerShow\" mode=\"left\" :size=\"drawerSize\" title=\"抽屉标题\" closeable>\r\n\t<view class=\"demo-popup__body\">\r\n\t\t<view class=\"demo-popup__params\">\r\n\t\t\t<text class=\"demo-popup__params-item\">mode = left</text>\r\n\t\t\t<text class=\"demo-popup__params-item\">size = {{ drawerSize }}</text>\r\n\t\t\t<text class=\"demo-popup__params-item\">title = 抽屉标题</text>\r\n\t\t\t<text class=\"demo-popup__params-item\">closeable = true（关闭图标在标题行内）</text>\r\n\t\t</view>\r\n\t\t<text class=\"demo-popup__tip\">不传 length / width 时 size 档位生效；传了则以显式值为准。</text>\r\n\t\t<view class=\"demo-popup__action\">\r\n\t\t\t<xq-button block type=\"primary\" text-value=\"关闭抽屉\" @click=\"drawerShow = false\" />\r\n\t\t</view>\r\n\t</view>\r\n</xq-popup>\r\n<xq-popup v-model:show=\"drawerSlotShow\" mode=\"right\" size=\"normal\" closeable>\r\n\t<template #title>\r\n\t\t<view class=\"demo-popup__slot-title\">\r\n\t\t\t<text class=\"demo-popup__slot-title-text\">自定义标题</text>\r\n\t\t\t<text class=\"demo-popup__slot-title-sub\">来自 title 插槽</text>\r\n\t\t</view>\r\n\t</template>\r\n\t<view class=\"demo-popup__body\">\r\n\t\t<view class=\"demo-popup__params\">\r\n\t\t\t<text class=\"demo-popup__params-item\">mode = right</text>\r\n\t\t\t<text class=\"demo-popup__params-item\">size = normal</text>\r\n\t\t\t<text class=\"demo-popup__params-item\">标题来自 #title 插槽</text>\r\n\t\t</view>\r\n\t\t<text class=\"demo-popup__tip\">title 留空但提供 title 插槽时同样出标题头。</text>\r\n\t\t<view class=\"demo-popup__action\">\r\n\t\t\t<xq-button block type=\"primary\" text-value=\"关闭抽屉\" @click=\"drawerSlotShow = false\" />\r\n\t\t</view>\r\n\t</view>\r\n</xq-popup>",
+			"codeLines": [
+				"\t\t\t<text class=\"demo-popup__label\">size 档位</text>\r",
+				"\t\t\t<view class=\"demo-popup__btn-wrap\">\r",
+				"\t\t\t\t<xq-button\r",
+				"\t\t\t\t\tv-for=\"(item, index) in drawerSizes\"\r",
+				"\t\t\t\t\t:key=\"index\"\r",
+				"\t\t\t\t\t:type=\"drawerSize === item.value ? 'primary' : 'default'\"\r",
+				"\t\t\t\t\tsize=\"small\"\r",
+				"\t\t\t\t\tcustom-class=\"demo-popup__btn-item\"\r",
+				"\t\t\t\t\t:text-value=\"item.label\"\r",
+				"\t\t\t\t\t@click=\"drawerSize = item.value\"\r",
+				"\t\t\t\t/>\r",
+				"\t\t\t</view>\r",
+				"\t\t\t<view class=\"demo-popup__btn-wrap demo-popup__btn-wrap--first\">\r",
+				"\t\t\t\t<xq-button type=\"primary\" custom-class=\"demo-popup__btn-item\" text-value=\"左侧抽屉（title + size）\" @click=\"drawerShow = true\" />\r",
+				"\t\t\t\t<xq-button type=\"primary\" custom-class=\"demo-popup__btn-item\" text-value=\"右侧抽屉（title 插槽）\" @click=\"drawerSlotShow = true\" />\r",
+				"\t\t\t</view>\r",
+				"\t\t\t<xq-popup v-model:show=\"drawerShow\" mode=\"left\" :size=\"drawerSize\" title=\"抽屉标题\" closeable>\r",
+				"\t\t\t\t<view class=\"demo-popup__body\">\r",
+				"\t\t\t\t\t<view class=\"demo-popup__params\">\r",
+				"\t\t\t\t\t\t<text class=\"demo-popup__params-item\">mode = left</text>\r",
+				"\t\t\t\t\t\t<text class=\"demo-popup__params-item\">size = {{ drawerSize }}</text>\r",
+				"\t\t\t\t\t\t<text class=\"demo-popup__params-item\">title = 抽屉标题</text>\r",
+				"\t\t\t\t\t\t<text class=\"demo-popup__params-item\">closeable = true（关闭图标在标题行内）</text>\r",
+				"\t\t\t\t\t</view>\r",
+				"\t\t\t\t\t<text class=\"demo-popup__tip\">不传 length / width 时 size 档位生效；传了则以显式值为准。</text>\r",
+				"\t\t\t\t\t<view class=\"demo-popup__action\">\r",
+				"\t\t\t\t\t\t<xq-button block type=\"primary\" text-value=\"关闭抽屉\" @click=\"drawerShow = false\" />\r",
+				"\t\t\t\t\t</view>\r",
+				"\t\t\t\t</view>\r",
+				"\t\t\t</xq-popup>\r",
+				"\t\t\t<xq-popup v-model:show=\"drawerSlotShow\" mode=\"right\" size=\"normal\" closeable>\r",
+				"\t\t\t\t<template #title>\r",
+				"\t\t\t\t\t<view class=\"demo-popup__slot-title\">\r",
+				"\t\t\t\t\t\t<text class=\"demo-popup__slot-title-text\">自定义标题</text>\r",
+				"\t\t\t\t\t\t<text class=\"demo-popup__slot-title-sub\">来自 title 插槽</text>\r",
+				"\t\t\t\t\t</view>\r",
+				"\t\t\t\t</template>\r",
+				"\t\t\t\t<view class=\"demo-popup__body\">\r",
+				"\t\t\t\t\t<view class=\"demo-popup__params\">\r",
+				"\t\t\t\t\t\t<text class=\"demo-popup__params-item\">mode = right</text>\r",
+				"\t\t\t\t\t\t<text class=\"demo-popup__params-item\">size = normal</text>\r",
+				"\t\t\t\t\t\t<text class=\"demo-popup__params-item\">标题来自 #title 插槽</text>\r",
+				"\t\t\t\t\t</view>\r",
+				"\t\t\t\t\t<text class=\"demo-popup__tip\">title 留空但提供 title 插槽时同样出标题头。</text>\r",
+				"\t\t\t\t\t<view class=\"demo-popup__action\">\r",
+				"\t\t\t\t\t\t<xq-button block type=\"primary\" text-value=\"关闭抽屉\" @click=\"drawerSlotShow = false\" />\r",
+				"\t\t\t\t\t</view>\r",
+				"\t\t\t\t</view>\r",
+				"\t\t\t</xq-popup>\r",
+				"\t\t</demo-section>\r"
+			]
+		},
+		{
+			"id": "popup-2",
 			"title": "内嵌面板 mode=inline",
 			"description": "不渲染遮罩、不进浮层，直接作为普通内容嵌入页面流，适合无需遮挡的内联面板",
 			"code": "<xq-popup mode=\"inline\" width=\"100%\" :border-radius=\"8\">\r\n\t<view class=\"demo-popup__body\">\r\n\t\t<text class=\"demo-popup__title\">inline 嵌入模式</text>\r\n\t\t<view class=\"demo-popup__params\">\r\n\t\t\t<text class=\"demo-popup__params-item\">mode = inline</text>\r\n\t\t\t<text class=\"demo-popup__params-item\">width = 100%</text>\r\n\t\t\t<text class=\"demo-popup__params-item\">border-radius = 8</text>\r\n\t\t</view>\r\n\t\t<text class=\"demo-popup__tip\">不渲染遮罩、不进页面栈，直接作为普通内容参与页面布局。</text>\r\n\t</view>\r\n</xq-popup>",
@@ -6358,7 +6803,7 @@
 			]
 		},
 		{
-			"id": "popup-2",
+			"id": "popup-3",
 			"title": "尺寸 length / width / height",
 			"description": "bottom/top 用 length 控制高度，left/right 用 length 控制宽度，center 用 width + height",
 			"code": "<view class=\"demo-popup__btn-wrap\">\r\n\t<xq-button type=\"primary\" custom-class=\"demo-popup__btn-item\" text-value=\"底部抽屉 length=45%\" @click=\"openBySize('bottom', '45%', '', '')\" />\r\n\t<xq-button type=\"primary\" custom-class=\"demo-popup__btn-item\" text-value=\"居中定宽高 70% × 45%\" @click=\"openBySize('center', 'auto', '70%', '45%')\" />\r\n\t<xq-button type=\"primary\" custom-class=\"demo-popup__btn-item\" text-value=\"左侧抽屉 length=60%\" @click=\"openBySize('left', '60%', '', '')\" />\r\n</view>\r\n<xq-popup v-model:show=\"sizeShow\" :mode=\"sizeMode\" :length=\"sizeLength\" :width=\"sizeWidth\" :height=\"sizeHeight\" :border-radius=\"12\" closeable @open=\"onOpen\" @opened=\"onOpened\" @close=\"onClose\" @closed=\"onClosed\">\r\n\t<view class=\"demo-popup__body\">\r\n\t\t<text class=\"demo-popup__title\">尺寸演示</text>\r\n\t\t<view class=\"demo-popup__params\">\r\n\t\t\t<text v-for=\"(line, index) in sizeParams\" :key=\"index\" class=\"demo-popup__params-item\">{{ line }}</text>\r\n\t\t</view>\r\n\t\t<text class=\"demo-popup__tip\">width / height 优先于 length；留空即未设置。</text>\r\n\t\t<view class=\"demo-popup__action\">\r\n\t\t\t<xq-button block type=\"primary\" text-value=\"关闭弹窗\" @click=\"sizeShow = false\" />\r\n\t\t</view>\r\n\t</view>\r\n</xq-popup>",
@@ -6384,7 +6829,7 @@
 			]
 		},
 		{
-			"id": "popup-3",
+			"id": "popup-4",
 			"title": "圆角 / 背景色 / 居中偏移",
 			"description": "border-radius 大于 0 时组件加 overflow:hidden 裁角；bg-color 作用于弹窗根节点；margin-top 仅 center 生效",
 			"code": "<xq-cell-group>\r\n\t<xq-cell :title=\"bgOn ? '自定义背景色：开启' : '自定义背景色：关闭'\" :arrow=\"false\">\r\n\t\t<template #right-icon>\r\n\t\t\t<xq-switch v-model=\"bgOn\" />\r\n\t\t</template>\r\n\t</xq-cell>\r\n</xq-cell-group>",
@@ -6400,7 +6845,7 @@
 			]
 		},
 		{
-			"id": "popup-4",
+			"id": "popup-5",
 			"title": "圆角档位（px）",
 			"description": "点按钮切换，再打开弹窗查看效果",
 			"code": "<view class=\"demo-popup__btn-wrap\">\r\n\t<xq-button\r\n\t\tv-for=\"(item, index) in radiusList\"\r\n\t\t:key=\"index\"\r\n\t\t:type=\"radius === item.value ? 'primary' : 'default'\"\r\n\t\tsize=\"small\"\r\n\t\tcustom-class=\"demo-popup__btn-item\"\r\n\t\t:text-value=\"item.label\"\r\n\t\t@click=\"radius = item.value\"\r\n\t/>\r\n</view>\r\n<text class=\"demo-popup__label\">居中偏移档位（px）</text>\r\n<view class=\"demo-popup__btn-wrap\">\r\n\t<xq-button\r\n\t\tv-for=\"(item, index) in marginTopList\"\r\n\t\t:key=\"index\"\r\n\t\t:type=\"marginTop === item.value ? 'primary' : 'default'\"\r\n\t\tsize=\"small\"\r\n\t\tcustom-class=\"demo-popup__btn-item\"\r\n\t\t:text-value=\"item.label\"\r\n\t\t@click=\"marginTop = item.value\"\r\n\t/>\r\n</view>\r\n<xq-button block type=\"primary\" text-value=\"打开外观弹窗\" @click=\"appearShow = true\" />\r\n<xq-popup v-model:show=\"appearShow\" mode=\"center\" width=\"70%\" :border-radius=\"radius\" :bg-color=\"bgColor\" :margin-top=\"marginTop\" closeable @open=\"onOpen\" @opened=\"onOpened\" @close=\"onClose\" @closed=\"onClosed\">\r\n\t<view class=\"demo-popup__body\">\r\n\t\t<text class=\"demo-popup__title\">圆角 / 背景 / 偏移</text>\r\n\t\t<view class=\"demo-popup__params\">\r\n\t\t\t<text class=\"demo-popup__params-item\">border-radius = {{ radius }}</text>\r\n\t\t\t<text class=\"demo-popup__params-item\">bg-color = {{ bgColor === '' ? '未设置（默认）' : bgColor }}</text>\r\n\t\t\t<text class=\"demo-popup__params-item\">margin-top = {{ marginTop }}</text>\r\n\t\t</view>\r\n\t\t<text class=\"demo-popup__tip\">圆角大于 0 时组件会加 overflow:hidden 裁掉直角内容；margin-top 只对 center 生效。</text>\r\n\t\t<view class=\"demo-popup__action\">\r\n\t\t\t<xq-button block type=\"primary\" text-value=\"关闭弹窗\" @click=\"appearShow = false\" />\r\n\t\t</view>\r\n\t</view>\r\n</xq-popup>",
@@ -6447,7 +6892,7 @@
 			]
 		},
 		{
-			"id": "popup-5",
+			"id": "popup-6",
 			"title": "遮罩显隐与点击关闭",
 			"description": "关掉 mask 后弹窗下方不再压暗；关掉 mask-close-able 后点遮罩不再关闭",
 			"code": "<xq-cell-group>\r\n\t<xq-cell :title=\"maskOn ? '显示遮罩' : '无遮罩'\" :arrow=\"false\">\r\n\t\t<template #right-icon>\r\n\t\t\t<xq-switch v-model=\"maskOn\" />\r\n\t\t</template>\r\n\t</xq-cell>\r\n\t<xq-cell :title=\"maskClickClose ? '点击遮罩关闭' : '点击遮罩不关闭'\" :arrow=\"false\" :border-bottom=\"false\">\r\n\t\t<template #right-icon>\r\n\t\t\t<xq-switch v-model=\"maskClickClose\" />\r\n\t\t</template>\r\n\t</xq-cell>\r\n</xq-cell-group>\r\n<view class=\"demo-popup__btn-wrap demo-popup__btn-wrap--first\">\r\n\t<xq-button block type=\"primary\" text-value=\"打开顶部弹窗\" @click=\"maskShow = true\" />\r\n</view>\r\n<xq-popup v-model:show=\"maskShow\" mode=\"top\" length=\"45%\" :mask=\"maskOn\" :mask-close-able=\"maskClickClose\" :border-radius=\"12\" @open=\"onOpen\" @opened=\"onOpened\" @close=\"onClose\" @closed=\"onClosed\">\r\n\t<view class=\"demo-popup__body\">\r\n\t\t<text class=\"demo-popup__title\">遮罩配置</text>\r\n\t\t<view class=\"demo-popup__params\">\r\n\t\t\t<text class=\"demo-popup__params-item\">mask = {{ maskOn ? 'true' : 'false' }}</text>\r\n\t\t\t<text class=\"demo-popup__params-item\">mask-close-able = {{ maskClickClose ? 'true' : 'false' }}</text>\r\n\t\t\t<text class=\"demo-popup__params-item\">mode = top，length = 45%</text>\r\n\t\t</view>\r\n\t\t<text class=\"demo-popup__tip\">mask=false 时弹窗下方不再压暗；mask-close-able=false 时点遮罩不再关闭。</text>\r\n\t\t<view class=\"demo-popup__action\">\r\n\t\t\t<xq-button block type=\"primary\" text-value=\"关闭弹窗\" @click=\"maskShow = false\" />\r\n\t\t</view>\r\n\t</view>\r\n</xq-popup>",
@@ -6485,7 +6930,7 @@
 			]
 		},
 		{
-			"id": "popup-6",
+			"id": "popup-7",
 			"title": "遮罩样式与层级",
 			"description": "mask-custom-style 用连字符键定制遮罩，z-index 同时抬高弹窗与遮罩层级",
 			"code": "<xq-button block type=\"primary\" text-value=\"打开自定义遮罩弹窗\" @click=\"maskStyleShow = true\" />\r\n<xq-popup v-model:show=\"maskStyleShow\" mode=\"center\" width=\"70%\" height=\"38%\" :border-radius=\"12\" closeable :mask-custom-style=\"maskCustomStyle\" :z-index=\"2000\" @open=\"onOpen\" @opened=\"onOpened\" @close=\"onClose\" @closed=\"onClosed\">\r\n\t<view class=\"demo-popup__body\">\r\n\t\t<text class=\"demo-popup__title\">遮罩样式与层级</text>\r\n\t\t<view class=\"demo-popup__params\">\r\n\t\t\t<text class=\"demo-popup__params-item\">mask-custom-style = background-color: rgba(24,144,255,.35)</text>\r\n\t\t\t<text class=\"demo-popup__params-item\">z-index = 2000</text>\r\n\t\t\t<text class=\"demo-popup__params-item\">width = 70%，height = 38%</text>\r\n\t\t</view>\r\n\t</view>\r\n</xq-popup>",
@@ -6505,7 +6950,7 @@
 			]
 		},
 		{
-			"id": "popup-7",
+			"id": "popup-8",
 			"title": "关闭图标",
 			"description": "图标自带 padding 命中区，层级 z-index 9 压住内容区；closeable=false 时只能靠遮罩或代码关闭",
 			"code": "<xq-cell-group>\r\n\t<xq-cell :title=\"closeable ? '显示关闭图标' : '隐藏关闭图标'\" :arrow=\"false\">\r\n\t\t<template #right-icon>\r\n\t\t\t<xq-switch v-model=\"closeable\" />\r\n\t\t</template>\r\n\t</xq-cell>\r\n\t<xq-cell :title=\"iconCircle ? '图标 close-circle' : '图标 close'\" :arrow=\"false\">\r\n\t\t<template #right-icon>\r\n\t\t\t<xq-switch v-model=\"iconCircle\" />\r\n\t\t</template>\r\n\t</xq-cell>\r\n\t<xq-cell :title=\"iconPrimary ? '图标颜色：主题蓝' : '图标颜色：错误红'\" :arrow=\"false\" :border-bottom=\"false\">\r\n\t\t<template #right-icon>\r\n\t\t\t<xq-switch v-model=\"iconPrimary\" />\r\n\t\t</template>\r\n\t</xq-cell>\r\n</xq-cell-group>\r\n<text class=\"demo-popup__label\">关闭图标位置（点按钮按该位置弹一次）</text>\r\n<view class=\"demo-popup__btn-wrap\">\r\n\t<xq-button\r\n\t\tv-for=\"(item, index) in positions\"\r\n\t\t:key=\"index\"\r\n\t\t:type=\"pos === item.value ? 'primary' : 'default'\"\r\n\t\tsize=\"small\"\r\n\t\tcustom-class=\"demo-popup__btn-item\"\r\n\t\t:text-value=\"item.label\"\r\n\t\t@click=\"openByPos(item.value)\"\r\n\t/>\r\n</view>\r\n<xq-popup v-model:show=\"closeShow\" mode=\"bottom\" length=\"35%\" :border-radius=\"12\" :closeable=\"closeable\" :close-icon=\"iconName\" :close-icon-position=\"pos\" :close-icon-color=\"iconColor\" :close-icon-size=\"22\" @open=\"onOpen\" @opened=\"onOpened\" @close=\"onClose\" @closed=\"onClosed\">\r\n\t<view class=\"demo-popup__body\">\r\n\t\t<text class=\"demo-popup__title\">关闭图标</text>\r\n\t\t<view class=\"demo-popup__params\">\r\n\t\t\t<text class=\"demo-popup__params-item\">closeable = {{ closeable ? 'true' : 'false' }}</text>\r\n\t\t\t<text class=\"demo-popup__params-item\">close-icon = {{ iconName }}</text>\r\n\t\t\t<text class=\"demo-popup__params-item\">close-icon-position = {{ pos }}</text>\r\n\t\t\t<text class=\"demo-popup__params-item\">close-icon-color / size = {{ iconColor }} / 22</text>\r\n\t\t</view>\r\n\t\t<text class=\"demo-popup__tip\">图标带 padding 命中区，层级 z-index 9 压住内容。</text>\r\n\t</view>\r\n</xq-popup>",
@@ -6555,7 +7000,7 @@
 			]
 		},
 		{
-			"id": "popup-8",
+			"id": "popup-9",
 			"title": "安全区适配",
 			"description": "两项默认开启：下沿贴屏幕底时加 padding-bottom（bottom|left|right），上沿贴屏幕顶时加 padding-top 避让状态栏（top|left|right），center 两端都不贴",
 			"code": "<xq-cell-group>\r\n\t<xq-cell :title=\"insetBottom ? '底部安全区：开启' : '底部安全区：关闭'\" :arrow=\"false\">\r\n\t\t<template #right-icon>\r\n\t\t\t<xq-switch v-model=\"insetBottom\" />\r\n\t\t</template>\r\n\t</xq-cell>\r\n\t<xq-cell :title=\"insetTop ? '顶部安全区：开启' : '顶部安全区：关闭'\" :arrow=\"false\" :border-bottom=\"false\">\r\n\t\t<template #right-icon>\r\n\t\t\t<xq-switch v-model=\"insetTop\" />\r\n\t\t</template>\r\n\t</xq-cell>\r\n</xq-cell-group>\r\n<view class=\"demo-popup__btn-wrap demo-popup__btn-wrap--first\">\r\n\t<xq-button type=\"primary\" custom-class=\"demo-popup__btn-item\" text-value=\"底部弹窗（贴底锚点）\" @click=\"bottomShow = true\" />\r\n\t<xq-button type=\"primary\" custom-class=\"demo-popup__btn-item\" text-value=\"顶部弹窗（贴顶锚点）\" @click=\"topShow = true\" />\r\n\t<xq-button type=\"primary\" custom-class=\"demo-popup__btn-item\" text-value=\"左侧抽屉（两端贴边）\" @click=\"leftShow = true\" />\r\n</view>\r\n<!-- 底部：内容贴到根节点下边缘，padding-bottom 的差值才看得见 -->\r\n<xq-popup v-model:show=\"bottomShow\" mode=\"bottom\" length=\"45%\" :border-radius=\"12\" :safe-area-inset-bottom=\"insetBottom\" @open=\"onOpen\" @opened=\"onOpened\" @close=\"onClose\" @closed=\"onClosed\">\r\n\t<view class=\"demo-popup__body demo-popup__body--fill\">\r\n\t\t<text class=\"demo-popup__title\">底部安全区</text>\r\n\t\t<view class=\"demo-popup__params\">\r\n\t\t\t<text class=\"demo-popup__params-item\">safe-area-inset-bottom = {{ insetBottom ? 'true' : 'false' }}</text>\r\n\t\t\t<text class=\"demo-popup__params-item\">useSafeArea().bottom = {{ insetText(safeBottom) }}</text>\r\n\t\t</view>\r\n\t\t<text class=\"demo-popup__tip\">开关切换时，按钮与下方蓝条整体上下平移一个安全区高度。</text>\r\n\t\t<view class=\"demo-popup__spacer\"></view>\r\n\t\t<view class=\"demo-popup__action demo-popup__action--flush\">\r\n\t\t\t<xq-button block type=\"primary\" shape=\"square\" :border-radius=\"0\" text-value=\"贴底主操作按钮\" @click=\"bottomShow = false\" />\r\n\t\t\t<view class=\"demo-popup__safe-edge\"></view>\r\n\t\t</view>\r\n\t</view>\r\n</xq-popup>\r\n<!-- 顶部：贴顶标尺随 padding-top 一起下移，让出状态栏 -->\r\n<xq-popup v-model:show=\"topShow\" mode=\"top\" length=\"45%\" :border-radius=\"12\" :safe-area-inset-top=\"insetTop\" @open=\"onOpen\" @opened=\"onOpened\" @close=\"onClose\" @closed=\"onClosed\">\r\n\t<view class=\"demo-popup__body\">\r\n\t\t<view class=\"demo-popup__safe-edge\"></view>\r\n\t\t<text class=\"demo-popup__title\">顶部安全区</text>\r\n\t\t<view class=\"demo-popup__params\">\r\n\t\t\t<text class=\"demo-popup__params-item\">safe-area-inset-top = {{ insetTop ? 'true' : 'false' }}</text>\r\n\t\t\t<text class=\"demo-popup__params-item\">statusBarHeight = {{ insetText(statusBarHeight) }}</text>\r\n\t\t</view>\r\n\t\t<text class=\"demo-popup__tip\">开启后蓝条从状态栏下方开始，关闭时顶进状态栏。</text>\r\n\t\t<view class=\"demo-popup__action\">\r\n\t\t\t<xq-button block type=\"primary\" text-value=\"关闭弹窗\" @click=\"topShow = false\" />\r\n\t\t</view>\r\n\t</view>\r\n</xq-popup>\r\n<!-- 左侧抽屉：高度 100%，上下两端都贴屏幕边，两项避让同时生效 -->\r\n<xq-popup v-model:show=\"leftShow\" mode=\"left\" length=\"70%\" :border-radius=\"12\" :safe-area-inset-bottom=\"insetBottom\" :safe-area-inset-top=\"insetTop\" @open=\"onOpen\" @opened=\"onOpened\" @close=\"onClose\" @closed=\"onClosed\">\r\n\t<view class=\"demo-popup__body demo-popup__body--fill\">\r\n\t\t<view class=\"demo-popup__safe-edge\"></view>\r\n\t\t<text class=\"demo-popup__title\">左侧抽屉内容</text>\r\n\t\t<view class=\"demo-popup__params\">\r\n\t\t\t<text class=\"demo-popup__params-item\">safe-area-inset-top = {{ insetTop ? 'true' : 'false' }}</text>\r\n\t\t\t<text class=\"demo-popup__params-item\">safe-area-inset-bottom = {{ insetBottom ? 'true' : 'false' }}</text>\r\n\t\t</view>\r\n\t\t<text class=\"demo-popup__tip\">抽屉高度 100%，上下两端都贴屏幕边，两项避让同时生效。</text>\r\n\t\t<view class=\"demo-popup__spacer\"></view>\r\n\t\t<view class=\"demo-popup__action demo-popup__action--flush\">\r\n\t\t\t<xq-button block type=\"primary\" shape=\"square\" :border-radius=\"0\" text-value=\"关闭弹窗\" @click=\"leftShow = false\" />\r\n\t\t\t<view class=\"demo-popup__safe-edge\"></view>\r\n\t\t</view>\r\n\t</view>\r\n</xq-popup>",
@@ -6629,7 +7074,7 @@
 			]
 		},
 		{
-			"id": "popup-9",
+			"id": "popup-10",
 			"title": "过渡时长与缩放",
 			"description": "duration 控制显隐动画时长（ms），zoom 只在 mode=center 时生效",
 			"code": "<xq-cell-group>\r\n\t<xq-cell :title=\"zoom ? '居中缩放动画：开启' : '居中缩放动画：关闭'\" :arrow=\"false\" :border-bottom=\"false\">\r\n\t\t<template #right-icon>\r\n\t\t\t<xq-switch v-model=\"zoom\" />\r\n\t\t</template>\r\n\t</xq-cell>\r\n</xq-cell-group>\r\n<text class=\"demo-popup__label\">过渡时长档位</text>\r\n<view class=\"demo-popup__btn-wrap\">\r\n\t<xq-button\r\n\t\tv-for=\"(item, index) in durationList\"\r\n\t\t:key=\"index\"\r\n\t\t:type=\"duration === item.value ? 'primary' : 'default'\"\r\n\t\tsize=\"small\"\r\n\t\tcustom-class=\"demo-popup__btn-item\"\r\n\t\t:text-value=\"item.label\"\r\n\t\t@click=\"duration = item.value\"\r\n\t/>\r\n</view>\r\n<xq-button block type=\"primary\" text-value=\"打开动画弹窗\" @click=\"animShow = true\" />\r\n<xq-popup v-model:show=\"animShow\" mode=\"center\" width=\"70%\" :border-radius=\"12\" :duration=\"duration\" :zoom=\"zoom\" closeable @open=\"onOpen\" @opened=\"onOpened\" @close=\"onClose\" @closed=\"onClosed\">\r\n\t<view class=\"demo-popup__body\">\r\n\t\t<text class=\"demo-popup__title\">过渡时长与缩放</text>\r\n\t\t<view class=\"demo-popup__params\">\r\n\t\t\t<text class=\"demo-popup__params-item\">duration = {{ duration }}ms</text>\r\n\t\t\t<text class=\"demo-popup__params-item\">zoom = {{ zoom ? 'true' : 'false' }}</text>\r\n\t\t\t<text class=\"demo-popup__params-item\">mode = center</text>\r\n\t\t</view>\r\n\t\t<text class=\"demo-popup__tip\">关闭 zoom 后只剩淡入淡出；打开时从 0.85 缩放弹到 1。</text>\r\n\t\t<view class=\"demo-popup__action\">\r\n\t\t\t<xq-button block type=\"primary\" text-value=\"关闭弹窗\" @click=\"animShow = false\" />\r\n\t\t</view>\r\n\t</view>\r\n</xq-popup>",
@@ -6672,7 +7117,7 @@
 			]
 		},
 		{
-			"id": "popup-10",
+			"id": "popup-11",
 			"title": "下拉关闭",
 			"description": "把手只要渲染出来就恒可下拉关闭；close-on-slide-down 只管内容区那一条路径",
 			"code": "<xq-cell-group>\r\n\t<xq-cell :title=\"dragBar ? '显示拖拽条把手' : '隐藏拖拽条把手'\" :arrow=\"false\">\r\n\t\t<template #right-icon>\r\n\t\t\t<xq-switch v-model=\"dragBar\" />\r\n\t\t</template>\r\n\t</xq-cell>\r\n\t<xq-cell :title=\"slideClose ? '内容区下拉关闭：开启' : '内容区下拉关闭：关闭'\" :arrow=\"false\" :border-bottom=\"false\">\r\n\t\t<template #right-icon>\r\n\t\t\t<xq-switch v-model=\"slideClose\" />\r\n\t\t</template>\r\n\t</xq-cell>\r\n</xq-cell-group>\r\n<text class=\"demo-popup__label\">下拉阈值档位</text>\r\n<view class=\"demo-popup__btn-wrap\">\r\n\t<xq-button\r\n\t\tv-for=\"(item, index) in thresholdList\"\r\n\t\t:key=\"index\"\r\n\t\t:type=\"threshold === item.value ? 'primary' : 'default'\"\r\n\t\tsize=\"small\"\r\n\t\tcustom-class=\"demo-popup__btn-item\"\r\n\t\t:text-value=\"item.label\"\r\n\t\t@click=\"threshold = item.value\"\r\n\t/>\r\n</view>\r\n<xq-button block type=\"primary\" text-value=\"打开下拉关闭弹窗\" @click=\"slideShow = true\" />\r\n<!-- 滚动区靠 flex:1 拿确定高度，内部 10 行内容确保真的可滚 -->\r\n<xq-popup\r\n\tref=\"slidePopupRef\"\r\n\tv-model:show=\"slideShow\"\r\n\tmode=\"bottom\"\r\n\tlength=\"65%\"\r\n\t:border-radius=\"12\"\r\n\t:show-drag-bar=\"dragBar\"\r\n\t:close-on-slide-down=\"slideClose\"\r\n\t:slide-down-threshold=\"threshold\"\r\n\tscroll-id=\"demo-popup-scroll\"\r\n\t@open=\"onOpen\"\r\n\t@opened=\"onOpened\"\r\n\t@close=\"onClose\"\r\n\t@closed=\"onClosed\"\r\n>\r\n\t<view class=\"demo-popup__body demo-popup__body--fill\">\r\n\t\t<text class=\"demo-popup__title\">下拉关闭手势</text>\r\n\t\t<view class=\"demo-popup__params\">\r\n\t\t\t<text class=\"demo-popup__params-item\">show-drag-bar = {{ dragBar ? 'true' : 'false' }}</text>\r\n\t\t\t<text class=\"demo-popup__params-item\">close-on-slide-down = {{ slideClose ? 'true' : 'false' }}</text>\r\n\t\t\t<text class=\"demo-popup__params-item\">slide-down-threshold = {{ threshold }}px</text>\r\n\t\t</view>\r\n\t\t<scroll-view id=\"demo-popup-scroll\" class=\"demo-popup__scroll\" scroll-y @scroll=\"onSlideScroll\">\r\n\t\t\t<view v-for=\"(row, index) in rows\" :key=\"index\" :class=\"index === rows.length - 1 ? 'demo-popup__scroll-row demo-popup__scroll-row--last' : 'demo-popup__scroll-row'\">\r\n\t\t\t\t<text class=\"demo-popup__scroll-no\">{{ row }}</text>\r\n\t\t\t\t<text class=\"demo-popup__scroll-text\">向上滑动可滚动；滚到顶部后继续下拉才触发关闭</text>\r\n\t\t\t</view>\r\n\t\t</scroll-view>\r\n\t\t<view class=\"demo-popup__action demo-popup__action--flush\">\r\n\t\t\t<xq-button block type=\"primary\" shape=\"square\" :border-radius=\"0\" text-value=\"关闭弹窗\" @click=\"slideShow = false\" />\r\n\t\t</view>\r\n\t</view>",
@@ -6739,7 +7184,7 @@
 			]
 		},
 		{
-			"id": "popup-11",
+			"id": "popup-12",
 			"title": "关闭前拦截 before-close",
 			"description": "before-close 返回 false（或 Promise<false>）时取消本次关闭：第一次关闭被拦下，第二次才真正关闭",
 			"code": "<xq-button block type=\"primary\" text-value=\"打开可拦截弹窗\" @click=\"openGuard\" />\r\n<!-- 只保留组件内部的关闭路径（关闭图标 / 遮罩点击），直接回写 v-model 不经过拦截 -->\r\n<xq-popup v-model:show=\"guardShow\" mode=\"bottom\" length=\"35%\" :border-radius=\"12\" :before-close=\"guard\" closeable @open=\"onOpen\" @opened=\"onOpened\" @close=\"onClose\" @closed=\"onClosed\">\r\n\t<view class=\"demo-popup__body\">\r\n\t\t<text class=\"demo-popup__title\">关闭前拦截 before-close</text>\r\n\t\t<view class=\"demo-popup__params\">\r\n\t\t\t<text class=\"demo-popup__params-item\">before-close = guard()</text>\r\n\t\t\t<text class=\"demo-popup__params-item\">已拦截次数 = {{ guardCount }}</text>\r\n\t\t\t<text class=\"demo-popup__params-item\">closeable = true</text>\r\n\t\t</view>\r\n\t\t<text class=\"demo-popup__tip\">请点右上角关闭图标或遮罩来关闭：第一次会被拦下，第二次才真正关闭。</text>\r\n\t</view>\r\n</xq-popup>",
@@ -6761,7 +7206,7 @@
 			]
 		},
 		{
-			"id": "popup-12",
+			"id": "popup-13",
 			"title": "受控关闭 popup=false",
 			"description": "popup=false 时组件只派发 close、不回写 v-model，由父层自行关闭",
 			"code": "<xq-button block type=\"primary\" text-value=\"打开受控弹窗\" @click=\"ctrlShow = true\" />\r\n<xq-popup v-model:show=\"ctrlShow\" mode=\"top\" length=\"35%\" :border-radius=\"12\" closeable :popup=\"false\" @open=\"onOpen\" @opened=\"onOpened\" @close=\"onCtrlClose\" @closed=\"onClosed\">\r\n\t<view class=\"demo-popup__body\">\r\n\t\t<text class=\"demo-popup__title\">受控关闭 popup=false</text>\r\n\t\t<view class=\"demo-popup__params\">\r\n\t\t\t<text class=\"demo-popup__params-item\">popup = false</text>\r\n\t\t\t<text class=\"demo-popup__params-item\">mode = top</text>\r\n\t\t\t<text class=\"demo-popup__params-item\">close 事件回写 = close → show=false</text>\r\n\t\t</view>\r\n\t\t<text class=\"demo-popup__tip\">点关闭图标或遮罩只会派发 close 事件，页面回写 false 才会真正退场。</text>\r\n\t</view>\r\n</xq-popup>",
@@ -6782,7 +7227,7 @@
 			]
 		},
 		{
-			"id": "popup-13",
+			"id": "popup-14",
 			"title": "事件计数 open / opened / close / closed",
 			"description": "open = 开始打开，opened = 进场动画播完，close = 开始收起，closed = 退场动画播完且节点卸载；本页全部弹窗实例共用一组计数",
 			"code": "<view class=\"demo-popup__counts\">\r\n\t<view class=\"demo-popup__count\">\r\n\t\t<text class=\"demo-popup__count-value\">{{ counts.open }}</text>\r\n\t\t<text class=\"demo-popup__count-label\">open</text>\r\n\t</view>\r\n\t<view class=\"demo-popup__count\">\r\n\t\t<text class=\"demo-popup__count-value\">{{ counts.opened }}</text>\r\n\t\t<text class=\"demo-popup__count-label\">opened</text>\r\n\t</view>\r\n\t<view class=\"demo-popup__count\">\r\n\t\t<text class=\"demo-popup__count-value\">{{ counts.close }}</text>\r\n\t\t<text class=\"demo-popup__count-label\">close</text>\r\n\t</view>\r\n\t<view class=\"demo-popup__count\">\r\n\t\t<text class=\"demo-popup__count-value\">{{ counts.closed }}</text>\r\n\t\t<text class=\"demo-popup__count-label\">closed</text>\r\n\t</view>\r\n</view>\r\n<text class=\"demo-popup__tip demo-popup__tip--reset\">open 与 opened、close 与 closed 应成对出现；下方按钮重置计数。</text>\r\n<xq-button plain type=\"info\" size=\"small\" text-value=\"重置计数\" @click=\"resetCounts\" />",
@@ -6808,6 +7253,153 @@
 				"\t\t\t<text class=\"demo-popup__tip demo-popup__tip--reset\">open 与 opened、close 与 closed 应成对出现；下方按钮重置计数。</text>\r",
 				"\t\t\t<xq-button plain type=\"info\" size=\"small\" text-value=\"重置计数\" @click=\"resetCounts\" />\r",
 				"\t\t</demo-section>\r"
+			]
+		}
+	],
+	"poster": [
+		{
+			"id": "poster-0",
+			"title": "基础用法",
+			"description": "通过 ref 调用 open() 打开分享弹层；海报内自动合成标题、描述、封面图、价格、标签与二维码，预览即最终导出效果",
+			"code": "<xq-button type=\"primary\" @click=\"basePosterRef?.open()\">打开基础海报</xq-button>\n<view v-if=\"basePosterUrl !== ''\" class=\"demo-poster__result\">\n\t<text class=\"demo-poster__meta\">generated 已回传 dataURL，长度 {{ basePosterUrl.length }}</text>\n</view>\n<xq-poster\n\tref=\"basePosterRef\"\n\t:visible=\"false\"\n\ttitle=\"XQ UI X 跨端组件库\"\n\tdesc=\"基于 uni-app x 的高质量组件库，蒸汽模式编译，支持多主题与暗黑模式，一套代码多端运行。\"\n\timage-url=\"https://picsum.photos/seed/xqposter/750/420\"\n\tprice=\"129\"\n\toriginal-price=\"199\"\n\t:tags=\"['蒸汽模式', '多主题', '暗黑适配']\"\n\tqrcode-value=\"https://xq-ui.dev/components/poster.html\"\n\tbrand=\"XQ UI\"\n\t@generated=\"onBaseGenerated\"\n\t@error=\"onBaseError\"\n/>",
+			"codeLines": [
+				"\t\t\t<xq-button type=\"primary\" @click=\"basePosterRef?.open()\">打开基础海报</xq-button>",
+				"\t\t\t<view v-if=\"basePosterUrl !== ''\" class=\"demo-poster__result\">",
+				"\t\t\t\t<text class=\"demo-poster__meta\">generated 已回传 dataURL，长度 {{ basePosterUrl.length }}</text>",
+				"\t\t\t</view>",
+				"\t\t\t<xq-poster",
+				"\t\t\t\tref=\"basePosterRef\"",
+				"\t\t\t\t:visible=\"false\"",
+				"\t\t\t\ttitle=\"XQ UI X 跨端组件库\"",
+				"\t\t\t\tdesc=\"基于 uni-app x 的高质量组件库，蒸汽模式编译，支持多主题与暗黑模式，一套代码多端运行。\"",
+				"\t\t\t\timage-url=\"https://picsum.photos/seed/xqposter/750/420\"",
+				"\t\t\t\tprice=\"129\"",
+				"\t\t\t\toriginal-price=\"199\"",
+				"\t\t\t\t:tags=\"['蒸汽模式', '多主题', '暗黑适配']\"",
+				"\t\t\t\tqrcode-value=\"https://xq-ui.dev/components/poster.html\"",
+				"\t\t\t\tbrand=\"XQ UI\"",
+				"\t\t\t\t@generated=\"onBaseGenerated\"",
+				"\t\t\t\t@error=\"onBaseError\"",
+				"\t\t\t/>",
+				"\t\t</demo-section>"
+			]
+		},
+		{
+			"id": "poster-1",
+			"title": "事件与保存",
+			"description": "generated 回传合成结果；save 后按 ok 与 reason 区分 saved / empty / denied / cancel / unsupported / error 六种结果",
+			"code": "<view class=\"demo-poster__row\">\n\t<xq-button plain @click=\"eventPosterRef?.open()\">打开并保存</xq-button>\n</view>\n<text v-if=\"eventLog !== ''\" class=\"demo-poster__meta\">{{ eventLog }}</text>\n<xq-poster\n\tref=\"eventPosterRef\"\n\t:visible=\"false\"\n\ttitle=\"限时优惠 · 全场八折\"\n\tdesc=\"活动期间下单立享优惠，优惠券可与会员折扣叠加使用。\"\n\timage-url=\"https://picsum.photos/seed/xqpromo/750/420\"\n\tprice=\"59.9\"\n\toriginal-price=\"99\"\n\t:tags=\"['限时', '包邮']\"\n\tqrcode-value=\"https://xq-ui.dev/promo\"\n\tqrcode-text=\"扫码进店抢购\"\n\tpopup-title=\"分享活动海报\"\n\tsave-text=\"保存海报\"\n\t@save=\"onSaveResult\"\n/>",
+			"codeLines": [
+				"\t\t\t<view class=\"demo-poster__row\">",
+				"\t\t\t\t<xq-button plain @click=\"eventPosterRef?.open()\">打开并保存</xq-button>",
+				"\t\t\t</view>",
+				"\t\t\t<text v-if=\"eventLog !== ''\" class=\"demo-poster__meta\">{{ eventLog }}</text>",
+				"\t\t\t<xq-poster",
+				"\t\t\t\tref=\"eventPosterRef\"",
+				"\t\t\t\t:visible=\"false\"",
+				"\t\t\t\ttitle=\"限时优惠 · 全场八折\"",
+				"\t\t\t\tdesc=\"活动期间下单立享优惠，优惠券可与会员折扣叠加使用。\"",
+				"\t\t\t\timage-url=\"https://picsum.photos/seed/xqpromo/750/420\"",
+				"\t\t\t\tprice=\"59.9\"",
+				"\t\t\t\toriginal-price=\"99\"",
+				"\t\t\t\t:tags=\"['限时', '包邮']\"",
+				"\t\t\t\tqrcode-value=\"https://xq-ui.dev/promo\"",
+				"\t\t\t\tqrcode-text=\"扫码进店抢购\"",
+				"\t\t\t\tpopup-title=\"分享活动海报\"",
+				"\t\t\t\tsave-text=\"保存海报\"",
+				"\t\t\t\t@save=\"onSaveResult\"",
+				"\t\t\t/>",
+				"\t\t</demo-section>"
+			]
+		},
+		{
+			"id": "poster-2",
+			"title": "受控显示",
+			"description": "visible 支持 v-model:visible 受控用法，close 事件同步关闭状态",
+			"code": "<view class=\"demo-poster__row\">\n\t<xq-button plain @click=\"controlledVisible = true\">v-model 打开</xq-button>\n</view>\n<text class=\"demo-poster__meta\">visible: {{ controlledVisible }}</text>\n<xq-poster\n\tv-model:visible=\"controlledVisible\"\n\ttitle=\"受控模式海报\"\n\tdesc=\"visible 状态完全由业务侧管理。\"\n\tqrcode-value=\"https://xq-ui.dev\"\n\t@close=\"onControlledClose\"\n/>",
+			"codeLines": [
+				"\t\t\t<view class=\"demo-poster__row\">",
+				"\t\t\t\t<xq-button plain @click=\"controlledVisible = true\">v-model 打开</xq-button>",
+				"\t\t\t</view>",
+				"\t\t\t<text class=\"demo-poster__meta\">visible: {{ controlledVisible }}</text>",
+				"\t\t\t<xq-poster",
+				"\t\t\t\tv-model:visible=\"controlledVisible\"",
+				"\t\t\t\ttitle=\"受控模式海报\"",
+				"\t\t\t\tdesc=\"visible 状态完全由业务侧管理。\"",
+				"\t\t\t\tqrcode-value=\"https://xq-ui.dev\"",
+				"\t\t\t\t@close=\"onControlledClose\"",
+				"\t\t\t/>",
+				"\t\t</demo-section>"
+			]
+		},
+		{
+			"id": "poster-3",
+			"title": "风格 type",
+			"description": "type 决定价格色与二维码旁提示的强调色：default / primary / success / warning / error",
+			"code": "<view class=\"demo-poster__row demo-poster__row--wrap\">\n\t<xq-button v-for=\"item in typeList\" :key=\"item.value\" size=\"small\" :type=\"buttonType(item.value)\" :plain=\"item.value !== 'primary'\" @click=\"openWithType(item.value)\">\n\t\t{{ item.label }}\n\t</xq-button>\n</view>\n<xq-poster\n\tref=\"typePosterRef\"\n\t:visible=\"false\"\n\t:type=\"currentType\"\n\ttitle=\"主题风格演示\"\n\tdesc=\"不同 type 下价格与强调色随主题变化。\"\n\tprice=\"66\"\n\toriginal-price=\"88\"\n\t:tags=\"['primary', 'success', 'warning']\"\n\tqrcode-value=\"https://xq-ui.dev/theme\"\n\t@generated=\"onTypeGenerated\"\n/>\n<text v-if=\"typeLog !== ''\" class=\"demo-poster__meta\">{{ typeLog }}</text>",
+			"codeLines": [
+				"\t\t\t<view class=\"demo-poster__row demo-poster__row--wrap\">",
+				"\t\t\t\t<xq-button v-for=\"item in typeList\" :key=\"item.value\" size=\"small\" :type=\"buttonType(item.value)\" :plain=\"item.value !== 'primary'\" @click=\"openWithType(item.value)\">",
+				"\t\t\t\t\t{{ item.label }}",
+				"\t\t\t\t</xq-button>",
+				"\t\t\t</view>",
+				"\t\t\t<xq-poster",
+				"\t\t\t\tref=\"typePosterRef\"",
+				"\t\t\t\t:visible=\"false\"",
+				"\t\t\t\t:type=\"currentType\"",
+				"\t\t\t\ttitle=\"主题风格演示\"",
+				"\t\t\t\tdesc=\"不同 type 下价格与强调色随主题变化。\"",
+				"\t\t\t\tprice=\"66\"",
+				"\t\t\t\toriginal-price=\"88\"",
+				"\t\t\t\t:tags=\"['primary', 'success', 'warning']\"",
+				"\t\t\t\tqrcode-value=\"https://xq-ui.dev/theme\"",
+				"\t\t\t\t@generated=\"onTypeGenerated\"",
+				"\t\t\t/>",
+				"\t\t\t<text v-if=\"typeLog !== ''\" class=\"demo-poster__meta\">{{ typeLog }}</text>",
+				"\t\t</demo-section>"
+			]
+		},
+		{
+			"id": "poster-4",
+			"title": "自定义背景与精简内容",
+			"description": "bgColor 支持主题色名与色值；省略图片 / 价格 / 标签时对应区块自动隐藏",
+			"code": "<view class=\"demo-poster__row\">\n\t<xq-button plain @click=\"customPosterRef?.open()\">深色海报</xq-button>\n</view>\n<xq-poster\n\tref=\"customPosterRef\"\n\t:visible=\"false\"\n\tbg-color=\"#1f2937\"\n\tbrand=\"XQ PRO\"\n\ttitle=\"极简分享卡片\"\n\tdesc=\"没有封面图、价格与标签，只保留标题、描述与二维码。\"\n\tqrcode-value=\"https://xq-ui.dev/minimal\"\n\tqrcode-level=\"Q\"\n/>",
+			"codeLines": [
+				"\t\t\t<view class=\"demo-poster__row\">",
+				"\t\t\t\t<xq-button plain @click=\"customPosterRef?.open()\">深色海报</xq-button>",
+				"\t\t\t</view>",
+				"\t\t\t<xq-poster",
+				"\t\t\t\tref=\"customPosterRef\"",
+				"\t\t\t\t:visible=\"false\"",
+				"\t\t\t\tbg-color=\"#1f2937\"",
+				"\t\t\t\tbrand=\"XQ PRO\"",
+				"\t\t\t\ttitle=\"极简分享卡片\"",
+				"\t\t\t\tdesc=\"没有封面图、价格与标签，只保留标题、描述与二维码。\"",
+				"\t\t\t\tqrcode-value=\"https://xq-ui.dev/minimal\"",
+				"\t\t\t\tqrcode-level=\"Q\"",
+				"\t\t\t/>",
+				"\t\t</demo-section>"
+			]
+		},
+		{
+			"id": "poster-5",
+			"title": "免弹层直接生成",
+			"description": "只要 dataURL 不要弹层时，可传 visible 常闭，用 ref.generate() 拿合成结果自行上传或展示",
+			"code": "<view class=\"demo-poster__row\">\n\t<xq-button plain @click=\"onGenerateOnly\">generate() 生成</xq-button>\n</view>\n<text v-if=\"generateLog !== ''\" class=\"demo-poster__meta\">{{ generateLog }}</text>\n<xq-poster\n\tref=\"silentPosterRef\"\n\t:visible=\"false\"\n\ttitle=\"静默合成示例\"\n\tdesc=\"generate() 返回 base64 dataURL，失败返回空串。\"\n\tprice=\"9.9\"\n\tqrcode-value=\"https://xq-ui.dev/api\"\n/>",
+			"codeLines": [
+				"\t\t\t<view class=\"demo-poster__row\">",
+				"\t\t\t\t<xq-button plain @click=\"onGenerateOnly\">generate() 生成</xq-button>",
+				"\t\t\t</view>",
+				"\t\t\t<text v-if=\"generateLog !== ''\" class=\"demo-poster__meta\">{{ generateLog }}</text>",
+				"\t\t\t<xq-poster",
+				"\t\t\t\tref=\"silentPosterRef\"",
+				"\t\t\t\t:visible=\"false\"",
+				"\t\t\t\ttitle=\"静默合成示例\"",
+				"\t\t\t\tdesc=\"generate() 返回 base64 dataURL，失败返回空串。\"",
+				"\t\t\t\tprice=\"9.9\"",
+				"\t\t\t\tqrcode-value=\"https://xq-ui.dev/api\"",
+				"\t\t\t/>",
+				"\t\t</demo-section>"
 			]
 		}
 	],
@@ -8952,6 +9544,162 @@
 			]
 		}
 	],
+	"swipe-action": [
+		{
+			"id": "swipe-action-0",
+			"title": "基础用法",
+			"description": "传入 options 生成操作按钮，左滑内容露出按钮，点击按钮触发 click 事件",
+			"code": "<xq-swipe-action :options=\"basicOptions\" :index=\"1\" @click=\"onButtonClick\">\r\n\t<view class=\"demo-swipe-action__cell\">\r\n\t\t<text class=\"demo-swipe-action__cell-text\">左滑查看操作按钮</text>\r\n\t</view>\r\n</xq-swipe-action>\r\n<view class=\"demo-swipe-action__tip\">\r\n\t<xq-text :text=\"basicLog\" size=\"sm\" color=\"#909399\" />\r\n</view>",
+			"codeLines": [
+				"\t\t\t<xq-swipe-action :options=\"basicOptions\" :index=\"1\" @click=\"onButtonClick\">\r",
+				"\t\t\t\t<view class=\"demo-swipe-action__cell\">\r",
+				"\t\t\t\t\t<text class=\"demo-swipe-action__cell-text\">左滑查看操作按钮</text>\r",
+				"\t\t\t\t</view>\r",
+				"\t\t\t</xq-swipe-action>\r",
+				"\t\t\t<view class=\"demo-swipe-action__tip\">\r",
+				"\t\t\t\t<xq-text :text=\"basicLog\" size=\"sm\" color=\"#909399\" />\r",
+				"\t\t\t</view>\r",
+				"\t\t</demo-section>\r"
+			]
+		},
+		{
+			"id": "swipe-action-1",
+			"title": "多个按钮",
+			"description": "options 传多项生成多个按钮，type 设置颜色档位，style 自定义背景与文字色",
+			"code": "<xq-swipe-action :options=\"multiOptions\" :index=\"2\" @click=\"onButtonClick\">\r\n\t<view class=\"demo-swipe-action__cell\">\r\n\t\t<text class=\"demo-swipe-action__cell-text\">左滑出现两个操作按钮</text>\r\n\t</view>\r\n</xq-swipe-action>",
+			"codeLines": [
+				"\t\t\t<xq-swipe-action :options=\"multiOptions\" :index=\"2\" @click=\"onButtonClick\">\r",
+				"\t\t\t\t<view class=\"demo-swipe-action__cell\">\r",
+				"\t\t\t\t\t<text class=\"demo-swipe-action__cell-text\">左滑出现两个操作按钮</text>\r",
+				"\t\t\t\t</view>\r",
+				"\t\t\t</xq-swipe-action>\r",
+				"\t\t</demo-section>\r"
+			]
+		},
+		{
+			"id": "swipe-action-2",
+			"title": "自定义操作区",
+			"description": "button 插槽完全自定义操作区，可放按钮、图片等任意内容",
+			"code": "<xq-swipe-action :index=\"3\" @open=\"onOpen\" @close=\"onClose\">\r\n\t<view class=\"demo-swipe-action__cell\">\r\n\t\t<text class=\"demo-swipe-action__cell-text\">左滑出现自定义操作区</text>\r\n\t</view>\r\n\t<template #button>\r\n\t\t<view class=\"demo-swipe-action__custom\">\r\n\t\t\t<view class=\"demo-swipe-action__custom-btn demo-swipe-action__custom-btn--star\" @click=\"onCustomTap('收藏')\">\r\n\t\t\t\t<xq-icon name=\"star\" :size=\"18\" color=\"#ffffff\" />\r\n\t\t\t\t<text class=\"demo-swipe-action__custom-text\">收藏</text>\r\n\t\t\t</view>\r\n\t\t\t<view class=\"demo-swipe-action__custom-btn demo-swipe-action__custom-btn--share\" @click=\"onCustomTap('分享')\">\r\n\t\t\t\t<xq-icon name=\"share\" :size=\"18\" color=\"#ffffff\" />\r\n\t\t\t\t<text class=\"demo-swipe-action__custom-text\">分享</text>\r\n\t\t\t</view>\r\n\t\t\t<view class=\"demo-swipe-action__custom-btn demo-swipe-action__custom-btn--delete\" @click=\"onCustomTap('删除')\">\r\n\t\t\t\t<xq-icon name=\"delete\" :size=\"18\" color=\"#ffffff\" />\r\n\t\t\t\t<text class=\"demo-swipe-action__custom-text\">删除</text>\r\n\t\t\t</view>\r\n\t\t</view>\r\n\t</template>\r\n</xq-swipe-action>",
+			"codeLines": [
+				"\t\t\t<xq-swipe-action :index=\"3\" @open=\"onOpen\" @close=\"onClose\">\r",
+				"\t\t\t\t<view class=\"demo-swipe-action__cell\">\r",
+				"\t\t\t\t\t<text class=\"demo-swipe-action__cell-text\">左滑出现自定义操作区</text>\r",
+				"\t\t\t\t</view>\r",
+				"\t\t\t\t<template #button>\r",
+				"\t\t\t\t\t<view class=\"demo-swipe-action__custom\">\r",
+				"\t\t\t\t\t\t<view class=\"demo-swipe-action__custom-btn demo-swipe-action__custom-btn--star\" @click=\"onCustomTap('收藏')\">\r",
+				"\t\t\t\t\t\t\t<xq-icon name=\"star\" :size=\"18\" color=\"#ffffff\" />\r",
+				"\t\t\t\t\t\t\t<text class=\"demo-swipe-action__custom-text\">收藏</text>\r",
+				"\t\t\t\t\t\t</view>\r",
+				"\t\t\t\t\t\t<view class=\"demo-swipe-action__custom-btn demo-swipe-action__custom-btn--share\" @click=\"onCustomTap('分享')\">\r",
+				"\t\t\t\t\t\t\t<xq-icon name=\"share\" :size=\"18\" color=\"#ffffff\" />\r",
+				"\t\t\t\t\t\t\t<text class=\"demo-swipe-action__custom-text\">分享</text>\r",
+				"\t\t\t\t\t\t</view>\r",
+				"\t\t\t\t\t\t<view class=\"demo-swipe-action__custom-btn demo-swipe-action__custom-btn--delete\" @click=\"onCustomTap('删除')\">\r",
+				"\t\t\t\t\t\t\t<xq-icon name=\"delete\" :size=\"18\" color=\"#ffffff\" />\r",
+				"\t\t\t\t\t\t\t<text class=\"demo-swipe-action__custom-text\">删除</text>\r",
+				"\t\t\t\t\t\t</view>\r",
+				"\t\t\t\t\t</view>\r",
+				"\t\t\t\t</template>\r",
+				"\t\t\t</xq-swipe-action>\r",
+				"\t\t</demo-section>\r"
+			]
+		},
+		{
+			"id": "swipe-action-3",
+			"title": "图文内容",
+			"description": "内容层可放任意组件，这里用头像 + 文字模拟消息列表项",
+			"code": "<xq-swipe-action :options=\"msgOptions\" :index=\"4\" @click=\"onButtonClick\">\r\n\t<view class=\"demo-swipe-action__msg\">\r\n\t\t<xq-avatar src=\"https://cdn.uviewui.com/uview/album/1.jpg\" size=\"44\" />\r\n\t\t<view class=\"demo-swipe-action__msg-body\">\r\n\t\t\t<text class=\"demo-swipe-action__msg-title\">产品讨论群（3）</text>\r\n\t\t\t<text class=\"demo-swipe-action__msg-desc\">王经理：这版交互稿我看没问题了</text>\r\n\t\t</view>\r\n\t\t<text class=\"demo-swipe-action__msg-time\">09:32</text>\r\n\t</view>\r\n</xq-swipe-action>",
+			"codeLines": [
+				"\t\t\t<xq-swipe-action :options=\"msgOptions\" :index=\"4\" @click=\"onButtonClick\">\r",
+				"\t\t\t\t<view class=\"demo-swipe-action__msg\">\r",
+				"\t\t\t\t\t<xq-avatar src=\"https://cdn.uviewui.com/uview/album/1.jpg\" size=\"44\" />\r",
+				"\t\t\t\t\t<view class=\"demo-swipe-action__msg-body\">\r",
+				"\t\t\t\t\t\t<text class=\"demo-swipe-action__msg-title\">产品讨论群（3）</text>\r",
+				"\t\t\t\t\t\t<text class=\"demo-swipe-action__msg-desc\">王经理：这版交互稿我看没问题了</text>\r",
+				"\t\t\t\t\t</view>\r",
+				"\t\t\t\t\t<text class=\"demo-swipe-action__msg-time\">09:32</text>\r",
+				"\t\t\t\t</view>\r",
+				"\t\t\t</xq-swipe-action>\r",
+				"\t\t</demo-section>\r"
+			]
+		},
+		{
+			"id": "swipe-action-4",
+			"title": "受控模式",
+			"description": "v-model:show 绑定展开状态，按钮远程控制展开 / 收起",
+			"code": "<xq-swipe-action ref=\"controlledRef\" v-model:show=\"controlledShow\" :options=\"basicOptions\" :index=\"5\" @click=\"onButtonClick\">\r\n\t<view class=\"demo-swipe-action__cell\">\r\n\t\t<text class=\"demo-swipe-action__cell-text\">受控的滑动单元格</text>\r\n\t</view>\r\n</xq-swipe-action>\r\n<view class=\"demo-swipe-action__btns\">\r\n\t<xq-button size=\"small\" type=\"primary\" custom-style=\"margin-right: 12px\" @click=\"toggleControlled\">\r\n\t\t{{ controlledShow ? '收起' : '展开' }}\r\n\t</xq-button>\r\n\t<xq-button size=\"small\" @click=\"closeByRef\">ref 调用 close()</xq-button>\r\n</view>\r\n<view class=\"demo-swipe-action__tip\">\r\n\t<xq-text :text=\"'当前状态：' + (controlledShow ? '已展开' : '已收起')\" size=\"sm\" color=\"#909399\" />\r\n</view>",
+			"codeLines": [
+				"\t\t\t<xq-swipe-action ref=\"controlledRef\" v-model:show=\"controlledShow\" :options=\"basicOptions\" :index=\"5\" @click=\"onButtonClick\">\r",
+				"\t\t\t\t<view class=\"demo-swipe-action__cell\">\r",
+				"\t\t\t\t\t<text class=\"demo-swipe-action__cell-text\">受控的滑动单元格</text>\r",
+				"\t\t\t\t</view>\r",
+				"\t\t\t</xq-swipe-action>\r",
+				"\t\t\t<view class=\"demo-swipe-action__btns\">\r",
+				"\t\t\t\t<xq-button size=\"small\" type=\"primary\" custom-style=\"margin-right: 12px\" @click=\"toggleControlled\">\r",
+				"\t\t\t\t\t{{ controlledShow ? '收起' : '展开' }}\r",
+				"\t\t\t\t</xq-button>\r",
+				"\t\t\t\t<xq-button size=\"small\" @click=\"closeByRef\">ref 调用 close()</xq-button>\r",
+				"\t\t\t</view>\r",
+				"\t\t\t<view class=\"demo-swipe-action__tip\">\r",
+				"\t\t\t\t<xq-text :text=\"'当前状态：' + (controlledShow ? '已展开' : '已收起')\" size=\"sm\" color=\"#909399\" />\r",
+				"\t\t\t</view>\r",
+				"\t\t</demo-section>\r"
+			]
+		},
+		{
+			"id": "swipe-action-5",
+			"title": "互斥展开",
+			"description": "xq-swipe-action-group 容器内同时只保留一个展开项，展开新项自动收起其它项",
+			"code": "<view class=\"demo-swipe-action__btns\">\r\n\t<xq-button size=\"small\" @click=\"closeGroupAll\">closeAll 全部收起</xq-button>\r\n</view>\r\n<xq-swipe-action-group ref=\"groupRef\" custom-style=\"border-radius: 8px; overflow: hidden;\">\r\n\t<xq-swipe-action v-for=\"(item, idx) in groupItems\" :key=\"item\" :options=\"msgOptions\" :index=\"idx\" :name=\"item\">\r\n\t\t<view class=\"demo-swipe-action__msg\">\r\n\t\t\t<xq-avatar :text=\"item\" size=\"40\" />\r\n\t\t\t<view class=\"demo-swipe-action__msg-body\">\r\n\t\t\t\t<text class=\"demo-swipe-action__msg-title\">{{ item }}</text>\r\n\t\t\t\t<text class=\"demo-swipe-action__msg-desc\">左滑我试试，别的会自动收起</text>\r\n\t\t\t</view>\r\n\t\t</view>\r\n\t</xq-swipe-action>\r\n</xq-swipe-action-group>",
+			"codeLines": [
+				"\t\t\t<view class=\"demo-swipe-action__btns\">\r",
+				"\t\t\t\t<xq-button size=\"small\" @click=\"closeGroupAll\">closeAll 全部收起</xq-button>\r",
+				"\t\t\t</view>\r",
+				"\t\t\t<xq-swipe-action-group ref=\"groupRef\" custom-style=\"border-radius: 8px; overflow: hidden;\">\r",
+				"\t\t\t\t<xq-swipe-action v-for=\"(item, idx) in groupItems\" :key=\"item\" :options=\"msgOptions\" :index=\"idx\" :name=\"item\">\r",
+				"\t\t\t\t\t<view class=\"demo-swipe-action__msg\">\r",
+				"\t\t\t\t\t\t<xq-avatar :text=\"item\" size=\"40\" />\r",
+				"\t\t\t\t\t\t<view class=\"demo-swipe-action__msg-body\">\r",
+				"\t\t\t\t\t\t\t<text class=\"demo-swipe-action__msg-title\">{{ item }}</text>\r",
+				"\t\t\t\t\t\t\t<text class=\"demo-swipe-action__msg-desc\">左滑我试试，别的会自动收起</text>\r",
+				"\t\t\t\t\t\t</view>\r",
+				"\t\t\t\t\t</view>\r",
+				"\t\t\t\t</xq-swipe-action>\r",
+				"\t\t\t</xq-swipe-action-group>\r",
+				"\t\t</demo-section>\r"
+			]
+		},
+		{
+			"id": "swipe-action-6",
+			"title": "禁用",
+			"description": "disabled 后无法滑动，内容保持原位",
+			"code": "<xq-swipe-action :options=\"basicOptions\" :index=\"6\" disabled>\r\n\t<view class=\"demo-swipe-action__cell demo-swipe-action__cell--disabled\">\r\n\t\t<text class=\"demo-swipe-action__cell-text\">禁用状态的滑动单元格</text>\r\n\t</view>\r\n</xq-swipe-action>",
+			"codeLines": [
+				"\t\t\t<xq-swipe-action :options=\"basicOptions\" :index=\"6\" disabled>\r",
+				"\t\t\t\t<view class=\"demo-swipe-action__cell demo-swipe-action__cell--disabled\">\r",
+				"\t\t\t\t\t<text class=\"demo-swipe-action__cell-text\">禁用状态的滑动单元格</text>\r",
+				"\t\t\t\t</view>\r",
+				"\t\t\t</xq-swipe-action>\r",
+				"\t\t</demo-section>\r"
+			]
+		},
+		{
+			"id": "swipe-action-7",
+			"title": "不自动收起",
+			"description": "auto-close=false 时点击按钮后保持展开，由调用方决定何时收起",
+			"code": "<xq-swipe-action :options=\"msgOptions\" :index=\"7\" :auto-close=\"false\" @click=\"onButtonClick\">\r\n\t<view class=\"demo-swipe-action__cell\">\r\n\t\t<text class=\"demo-swipe-action__cell-text\">点按钮后我保持展开</text>\r\n\t</view>\r\n</xq-swipe-action>",
+			"codeLines": [
+				"\t\t\t<xq-swipe-action :options=\"msgOptions\" :index=\"7\" :auto-close=\"false\" @click=\"onButtonClick\">\r",
+				"\t\t\t\t<view class=\"demo-swipe-action__cell\">\r",
+				"\t\t\t\t\t<text class=\"demo-swipe-action__cell-text\">点按钮后我保持展开</text>\r",
+				"\t\t\t\t</view>\r",
+				"\t\t\t</xq-swipe-action>\r",
+				"\t\t</demo-section>\r"
+			]
+		}
+	],
 	"swiper": [
 		{
 			"id": "swiper-0",
@@ -9821,17 +10569,83 @@
 		},
 		{
 			"id": "table-plus-13",
-			"title": "配合分页",
-			"description": "大数据量建议分页展示：xq-pagination 切页，表格只渲染当前页",
-			"code": "<xq-table-plus :columns=\"pageColumns\" :data=\"pageGoods\" row-key=\"id\" />\r\n<xq-pagination v-model=\"page\" :total=\"manyGoods.length\" :page-size=\"pageSize\" />",
+			"title": "集成分页",
+			"description": "设置 pagination 后表格下方自动渲染分页（属性透传 xq-pagination）。data-pageable 开启客户端分页：组件按页切分 data，序号列自动续接为全局序号；关闭时 data 原样渲染，适合服务端分页",
+			"code": "<xq-table-plus\r\n\t:columns=\"pageColumns\"\r\n\t:data=\"manyGoods\"\r\n\trow-key=\"id\"\r\n\t:pagination=\"{ pageSizes: [5, 10, 20], defaultPageSize: 5, background: true }\"\r\n\tdata-pageable\r\n\t@pagination-change=\"onPaginationChange\"\r\n/>\r\n<text class=\"demo-table-plus__tip\">{{ pageTip }}</text>",
 			"codeLines": [
-				"\t\t\t<xq-table-plus :columns=\"pageColumns\" :data=\"pageGoods\" row-key=\"id\" />\r",
-				"\t\t\t<xq-pagination v-model=\"page\" :total=\"manyGoods.length\" :page-size=\"pageSize\" />\r",
+				"\t\t\t<xq-table-plus\r",
+				"\t\t\t\t:columns=\"pageColumns\"\r",
+				"\t\t\t\t:data=\"manyGoods\"\r",
+				"\t\t\t\trow-key=\"id\"\r",
+				"\t\t\t\t:pagination=\"{ pageSizes: [5, 10, 20], defaultPageSize: 5, background: true }\"\r",
+				"\t\t\t\tdata-pageable\r",
+				"\t\t\t\t@pagination-change=\"onPaginationChange\"\r",
+				"\t\t\t/>\r",
+				"\t\t\t<text class=\"demo-table-plus__tip\">{{ pageTip }}</text>\r",
 				"\t\t</demo-section>\r"
 			]
 		},
 		{
 			"id": "table-plus-14",
+			"title": "头部标题与插槽",
+			"description": "title 在表格上方左侧显示标题；#title 插槽可完全自定义左侧内容；#toolbar 插槽放在工具栏中部，常用于放刷新、导出等操作按钮",
+			"code": "<xq-table-plus :columns=\"basicColumns\" :data=\"goods\" title=\"商品库存\" :show-column-setting=\"false\">\r\n\t<template #toolbar>\r\n\t\t<xq-button size=\"mini\" custom-style=\"margin-right: 6px\" @click=\"refreshGoods\">刷新</xq-button>\r\n\t\t<xq-button size=\"mini\" type=\"warning\" @click=\"exportGoods\">导出</xq-button>\r\n\t</template>\r\n</xq-table-plus>\r\n<view class=\"demo-table-plus__gap\" />\r\n<xq-table-plus :columns=\"basicColumns\" :data=\"goods\" :show-column-setting=\"false\">\r\n\t<template #title>\r\n\t\t<view class=\"demo-table-plus__custom-title\">\r\n\t\t\t<text class=\"demo-table-plus__header\">自定义标题</text>\r\n\t\t\t<xq-tag :text=\"`${goods.length} 条`\" type=\"primary\" size=\"mini\" custom-style=\"margin-left: 6px\" />\r\n\t\t</view>\r\n\t</template>\r\n</xq-table-plus>",
+			"codeLines": [
+				"\t\t\t<xq-table-plus :columns=\"basicColumns\" :data=\"goods\" title=\"商品库存\" :show-column-setting=\"false\">\r",
+				"\t\t\t\t<template #toolbar>\r",
+				"\t\t\t\t\t<xq-button size=\"mini\" custom-style=\"margin-right: 6px\" @click=\"refreshGoods\">刷新</xq-button>\r",
+				"\t\t\t\t\t<xq-button size=\"mini\" type=\"warning\" @click=\"exportGoods\">导出</xq-button>\r",
+				"\t\t\t\t</template>\r",
+				"\t\t\t</xq-table-plus>\r",
+				"\t\t\t<view class=\"demo-table-plus__gap\" />\r",
+				"\t\t\t<xq-table-plus :columns=\"basicColumns\" :data=\"goods\" :show-column-setting=\"false\">\r",
+				"\t\t\t\t<template #title>\r",
+				"\t\t\t\t\t<view class=\"demo-table-plus__custom-title\">\r",
+				"\t\t\t\t\t\t<text class=\"demo-table-plus__header\">自定义标题</text>\r",
+				"\t\t\t\t\t\t<xq-tag :text=\"`${goods.length} 条`\" type=\"primary\" size=\"mini\" custom-style=\"margin-left: 6px\" />\r",
+				"\t\t\t\t\t</view>\r",
+				"\t\t\t\t</template>\r",
+				"\t\t\t</xq-table-plus>\r",
+				"\t\t</demo-section>\r"
+			]
+		},
+		{
+			"id": "table-plus-15",
+			"title": "列设置（显示 / 隐藏列）",
+			"description": "右上角设置图标打开面板，勾选控制列显示隐藏，确定后生效；至少保留一列。序号列 / 多选列始终显示。也可用 v-model:visible-column-keys 受控，或 ref 调用 showColumn / hideColumn / resetColumns",
+			"code": "<view class=\"demo-table-plus__bar\">\r\n\t<xq-button size=\"small\" custom-style=\"margin-right: 8px\" @click=\"hideSales\">隐藏销量</xq-button>\r\n\t<xq-button size=\"small\" custom-style=\"margin-right: 8px\" @click=\"showSales\">显示销量</xq-button>\r\n\t<xq-button size=\"small\" @click=\"resetCols\">重置列</xq-button>\r\n</view>\r\n<xq-table-plus\r\n\tref=\"settingRef\"\r\n\tv-model:visible-column-keys=\"visibleKeys\"\r\n\t:columns=\"settingColumns\"\r\n\t:data=\"settingGoods\"\r\n\trow-key=\"id\"\r\n\ttitle=\"商品明细\"\r\n\t@column-visible-change=\"onColumnVisibleChange\"\r\n/>\r\n<text class=\"demo-table-plus__tip\">{{ columnTip }}</text>",
+			"codeLines": [
+				"\t\t\t<view class=\"demo-table-plus__bar\">\r",
+				"\t\t\t\t<xq-button size=\"small\" custom-style=\"margin-right: 8px\" @click=\"hideSales\">隐藏销量</xq-button>\r",
+				"\t\t\t\t<xq-button size=\"small\" custom-style=\"margin-right: 8px\" @click=\"showSales\">显示销量</xq-button>\r",
+				"\t\t\t\t<xq-button size=\"small\" @click=\"resetCols\">重置列</xq-button>\r",
+				"\t\t\t</view>\r",
+				"\t\t\t<xq-table-plus\r",
+				"\t\t\t\tref=\"settingRef\"\r",
+				"\t\t\t\tv-model:visible-column-keys=\"visibleKeys\"\r",
+				"\t\t\t\t:columns=\"settingColumns\"\r",
+				"\t\t\t\t:data=\"settingGoods\"\r",
+				"\t\t\t\trow-key=\"id\"\r",
+				"\t\t\t\ttitle=\"商品明细\"\r",
+				"\t\t\t\t@column-visible-change=\"onColumnVisibleChange\"\r",
+				"\t\t\t/>\r",
+				"\t\t\t<text class=\"demo-table-plus__tip\">{{ columnTip }}</text>\r",
+				"\t\t</demo-section>\r"
+			]
+		},
+		{
+			"id": "table-plus-16",
+			"title": "配合分页（独立分页器）",
+			"description": "也可以不开启 pagination，自行摆放 xq-pagination 并切好数据再传入表格；序号偏移由列的 index 回调自行换算",
+			"code": "<xq-table-plus :columns=\"manualPageColumns\" :data=\"pageGoods\" row-key=\"id\" />\r\n<xq-pagination v-model=\"page\" :total=\"manyGoods.length\" :page-size=\"pageSize\" />",
+			"codeLines": [
+				"\t\t\t<xq-table-plus :columns=\"manualPageColumns\" :data=\"pageGoods\" row-key=\"id\" />\r",
+				"\t\t\t<xq-pagination v-model=\"page\" :total=\"manyGoods.length\" :page-size=\"pageSize\" />\r",
+				"\t\t</demo-section>\r"
+			]
+		},
+		{
+			"id": "table-plus-17",
 			"title": "树形表格（tree）",
 			"description": "设置 tree 开启树形模式：data 内 children 表达层级，首个内容列显示展开箭头与缩进（indent）；内部复用 xq-tree-table，展开 / 懒加载 / 级联相关属性与事件同名同义",
 			"code": "<view class=\"demo-table-plus__bar\">\r\n\t<xq-button size=\"small\" custom-style=\"margin-right: 8px\" @click=\"expandTree\">全部展开</xq-button>\r\n\t<xq-button size=\"small\" custom-style=\"margin-right: 8px\" @click=\"collapseTree\">全部收起</xq-button>\r\n\t<xq-button size=\"small\" @click=\"toggleTreeRow\">切换「手机通讯」</xq-button>\r\n</view>\r\n<xq-table-plus\r\n\tref=\"treeRef\"\r\n\t:columns=\"treeColumns\"\r\n\t:data=\"categoryTree\"\r\n\trow-key=\"id\"\r\n\ttree\r\n\t:default-expanded-row-keys=\"[1]\"\r\n\t@expand-change=\"onExpandChange\"\r\n/>\r\n<text class=\"demo-table-plus__tip\">{{ expandTip }}</text>",
@@ -9855,7 +10669,7 @@
 			]
 		},
 		{
-			"id": "table-plus-15",
+			"id": "table-plus-18",
 			"title": "树形 + 级联多选 + 层内排序",
 			"description": "tree 与 type=selection 组合：cascade=true（默认）勾父带子、子全勾父自动勾、部分勾父半选；sortable 作用于每层兄弟节点之间，保持层级",
 			"code": "<view class=\"demo-table-plus__bar\">\r\n\t<xq-button size=\"small\" custom-style=\"margin-right: 8px\" @click=\"checkTreeFirst\">勾选首个一级分类</xq-button>\r\n\t<xq-button size=\"small\" @click=\"clearTreeChecked\">清空</xq-button>\r\n</view>\r\n<xq-table-plus\r\n\tref=\"treeCheckRef\"\r\n\t:columns=\"treeCheckColumns\"\r\n\t:data=\"categoryTree\"\r\n\trow-key=\"id\"\r\n\ttree\r\n\tdefault-expand-all\r\n\t:selectable=\"isTreeSelectable\"\r\n\t@selection-change=\"onTreeSelectionChange\"\r\n/>\r\n<text class=\"demo-table-plus__tip\">已选 {{ treeCheckedIds }}（「电脑办公」整行禁选）</text>",
@@ -9879,7 +10693,7 @@
 			]
 		},
 		{
-			"id": "table-plus-16",
+			"id": "table-plus-19",
 			"title": "树形懒加载",
 			"description": "lazy + load：展开未加载节点时调用 load(row, resolve)；resolve([]) 自动变叶子并隐藏箭头",
 			"code": "<view class=\"demo-table-plus__bar\">\r\n\t<xq-button size=\"small\" @click=\"resetLazyTree\">重置懒加载</xq-button>\r\n</view>\r\n<xq-table-plus\r\n\t:key=\"lazyTreeKey\"\r\n\t:columns=\"lazyTreeColumns\"\r\n\t:data=\"deptTree\"\r\n\trow-key=\"id\"\r\n\ttree\r\n\tlazy\r\n\t:load=\"loadDept\"\r\n\t@lazy-load=\"onLazyLoad\"\r\n/>\r\n<text class=\"demo-table-plus__tip\">{{ lazyTip }}（部门数据模拟 600ms 请求）</text>",
@@ -12470,6 +13284,120 @@
 			"codeLines": [
 				"\t\t\t<xq-verification-code model-value=\"1234\" disabled />\r",
 				"\t\t</demo-section>\r"
+			]
+		}
+	],
+	"virtual-list": [
+		{
+			"id": "virtual-list-0",
+			"title": "基础用法",
+			"description": "1 万条数据只渲染可视区附近的条目，滚动流畅；item 插槽自定义每一行的内容",
+			"code": "<xq-virtual-list :items=\"flatItems\" item-key=\"id\" :item-height=\"56\" :height=\"360\" @item-click=\"onClick\">\n\t<template #item=\"{ item, index }\">\n\t\t<view class=\"demo-virtual-list__row\">\n\t\t\t<text class=\"demo-virtual-list__index\">{{ index }}</text>\n\t\t\t<view class=\"demo-virtual-list__col\">\n\t\t\t\t<text class=\"demo-virtual-list__title\">{{ item.name }}</text>\n\t\t\t\t<text class=\"demo-virtual-list__desc\">{{ item.desc }}</text>\n\t\t\t</view>\n\t\t\t<xq-tag :text=\"item.tag\" type=\"primary\" size=\"sm\" plain />\n\t\t</view>\n\t</template>\n</xq-virtual-list>",
+			"codeLines": [
+				"\t\t\t<xq-virtual-list :items=\"flatItems\" item-key=\"id\" :item-height=\"56\" :height=\"360\" @item-click=\"onClick\">",
+				"\t\t\t\t<template #item=\"{ item, index }\">",
+				"\t\t\t\t\t<view class=\"demo-virtual-list__row\">",
+				"\t\t\t\t\t\t<text class=\"demo-virtual-list__index\">{{ index }}</text>",
+				"\t\t\t\t\t\t<view class=\"demo-virtual-list__col\">",
+				"\t\t\t\t\t\t\t<text class=\"demo-virtual-list__title\">{{ item.name }}</text>",
+				"\t\t\t\t\t\t\t<text class=\"demo-virtual-list__desc\">{{ item.desc }}</text>",
+				"\t\t\t\t\t\t</view>",
+				"\t\t\t\t\t\t<xq-tag :text=\"item.tag\" type=\"primary\" size=\"sm\" plain />",
+				"\t\t\t\t\t</view>",
+				"\t\t\t\t</template>",
+				"\t\t\t</xq-virtual-list>",
+				"\t\t</demo-section>"
+			]
+		},
+		{
+			"id": "virtual-list-1",
+			"title": "分组吸顶",
+			"description": "group-key 按字段分组，每组一个吸顶头；向上滚动时当前组头顶部吸附，后一组顶掉前一组。header 插槽自定义吸顶头",
+			"code": "<xq-virtual-list :items=\"groupItems\" item-key=\"id\" :item-height=\"52\" :header-height=\"36\" :height=\"420\" group-key=\"city\">\n\t<template #header=\"{ group, count }\">\n\t\t<view class=\"demo-virtual-list__header\">\n\t\t\t<text class=\"demo-virtual-list__header-text\">{{ group }}</text>\n\t\t\t<text class=\"demo-virtual-list__header-count\">{{ count }} 人</text>\n\t\t</view>\n\t</template>\n\t<template #item=\"{ item }\">\n\t\t<view class=\"demo-virtual-list__row demo-virtual-list__row--group\">\n\t\t\t<xq-avatar :src=\"item.avatar\" :size=\"36\" />\n\t\t\t<view class=\"demo-virtual-list__col\">\n\t\t\t\t<text class=\"demo-virtual-list__title\">{{ item.name }}</text>\n\t\t\t\t<text class=\"demo-virtual-list__desc\">{{ item.city }}</text>\n\t\t\t</view>\n\t\t</view>\n\t</template>\n</xq-virtual-list>",
+			"codeLines": [
+				"\t\t\t<xq-virtual-list :items=\"groupItems\" item-key=\"id\" :item-height=\"52\" :header-height=\"36\" :height=\"420\" group-key=\"city\">",
+				"\t\t\t\t<template #header=\"{ group, count }\">",
+				"\t\t\t\t\t<view class=\"demo-virtual-list__header\">",
+				"\t\t\t\t\t\t<text class=\"demo-virtual-list__header-text\">{{ group }}</text>",
+				"\t\t\t\t\t\t<text class=\"demo-virtual-list__header-count\">{{ count }} 人</text>",
+				"\t\t\t\t\t</view>",
+				"\t\t\t\t</template>",
+				"\t\t\t\t<template #item=\"{ item }\">",
+				"\t\t\t\t\t<view class=\"demo-virtual-list__row demo-virtual-list__row--group\">",
+				"\t\t\t\t\t\t<xq-avatar :src=\"item.avatar\" :size=\"36\" />",
+				"\t\t\t\t\t\t<view class=\"demo-virtual-list__col\">",
+				"\t\t\t\t\t\t\t<text class=\"demo-virtual-list__title\">{{ item.name }}</text>",
+				"\t\t\t\t\t\t\t<text class=\"demo-virtual-list__desc\">{{ item.city }}</text>",
+				"\t\t\t\t\t\t</view>",
+				"\t\t\t\t\t</view>",
+				"\t\t\t\t</template>",
+				"\t\t\t</xq-virtual-list>",
+				"\t\t</demo-section>"
+			]
+		},
+		{
+			"id": "virtual-list-2",
+			"title": "滚动定位",
+			"description": "通过 ref 调用 scrollToIndex / scrollToTop，常用于字母定位、回到顶部",
+			"code": "<view class=\"demo-virtual-list__toolbar\">\n\t<xq-button type=\"primary\" size=\"sm\" @click=\"scrollTo(5000)\">滚到第 5000 条</xq-button>\n\t<xq-button type=\"primary\" size=\"sm\" plain @click=\"scrollTo(9000)\">滚到第 9000 条</xq-button>\n\t<xq-button size=\"sm\" plain @click=\"scrollToTop\">回到顶部</xq-button>\n</view>\n<view class=\"demo-virtual-list__log\">\n\t<xq-text :text=\"scrollLog\" size=\"sm\" color=\"#909399\" />\n</view>\n<xq-virtual-list\n\tref=\"listRef\"\n\t:items=\"flatItems\"\n\titem-key=\"id\"\n\t:item-height=\"48\"\n\t:height=\"300\"\n\t@scroll=\"onScroll\"\n>\n\t<template #item=\"{ item, index }\">\n\t\t<view class=\"demo-virtual-list__simple\">\n\t\t\t<text class=\"demo-virtual-list__index\">{{ index }}</text>\n\t\t\t<text class=\"demo-virtual-list__title\">{{ item.name }}</text>\n\t\t</view>\n\t</template>",
+			"codeLines": [
+				"\t\t\t<view class=\"demo-virtual-list__toolbar\">",
+				"\t\t\t\t<xq-button type=\"primary\" size=\"sm\" @click=\"scrollTo(5000)\">滚到第 5000 条</xq-button>",
+				"\t\t\t\t<xq-button type=\"primary\" size=\"sm\" plain @click=\"scrollTo(9000)\">滚到第 9000 条</xq-button>",
+				"\t\t\t\t<xq-button size=\"sm\" plain @click=\"scrollToTop\">回到顶部</xq-button>",
+				"\t\t\t</view>",
+				"\t\t\t<view class=\"demo-virtual-list__log\">",
+				"\t\t\t\t<xq-text :text=\"scrollLog\" size=\"sm\" color=\"#909399\" />",
+				"\t\t\t</view>",
+				"\t\t\t<xq-virtual-list",
+				"\t\t\t\tref=\"listRef\"",
+				"\t\t\t\t:items=\"flatItems\"",
+				"\t\t\t\titem-key=\"id\"",
+				"\t\t\t\t:item-height=\"48\"",
+				"\t\t\t\t:height=\"300\"",
+				"\t\t\t\t@scroll=\"onScroll\"",
+				"\t\t\t>",
+				"\t\t\t\t<template #item=\"{ item, index }\">",
+				"\t\t\t\t\t<view class=\"demo-virtual-list__simple\">",
+				"\t\t\t\t\t\t<text class=\"demo-virtual-list__index\">{{ index }}</text>",
+				"\t\t\t\t\t\t<text class=\"demo-virtual-list__title\">{{ item.name }}</text>",
+				"\t\t\t\t\t</view>",
+				"\t\t\t\t</template>",
+				"\t\t\t</xq-virtual-list>"
+			]
+		},
+		{
+			"id": "virtual-list-3",
+			"title": "触底加载",
+			"description": "scrolltolower 事件追加数据（concat 替换 items 后窗口自动更新），模拟分页请求",
+			"code": "<xq-virtual-list\n\t:items=\"pagedItems\"\n\titem-key=\"id\"\n\t:item-height=\"44\"\n\t:height=\"320\"\n\t@scrolltolower=\"loadMore\"\n>\n\t<template #item=\"{ item }\">\n\t\t<view class=\"demo-virtual-list__simple demo-virtual-list__simple--paging\">\n\t\t\t<text class=\"demo-virtual-list__title\">{{ item.name }}</text>\n\t\t</view>\n\t</template>\n\t<template #bottom>\n\t\t<xq-loadmore :status=\"pagingStatus\" />\n\t</template>",
+			"codeLines": [
+				"\t\t\t<xq-virtual-list",
+				"\t\t\t\t:items=\"pagedItems\"",
+				"\t\t\t\titem-key=\"id\"",
+				"\t\t\t\t:item-height=\"44\"",
+				"\t\t\t\t:height=\"320\"",
+				"\t\t\t\t@scrolltolower=\"loadMore\"",
+				"\t\t\t>",
+				"\t\t\t\t<template #item=\"{ item }\">",
+				"\t\t\t\t\t<view class=\"demo-virtual-list__simple demo-virtual-list__simple--paging\">",
+				"\t\t\t\t\t\t<text class=\"demo-virtual-list__title\">{{ item.name }}</text>",
+				"\t\t\t\t\t</view>",
+				"\t\t\t\t</template>",
+				"\t\t\t\t<template #bottom>",
+				"\t\t\t\t\t<xq-loadmore :status=\"pagingStatus\" />",
+				"\t\t\t\t</template>",
+				"\t\t\t</xq-virtual-list>"
+			]
+		},
+		{
+			"id": "virtual-list-4",
+			"title": "空状态",
+			"description": "数据为空时显示 empty-text 或 empty 插槽",
+			"code": "<xq-virtual-list :items=\"[]\" :height=\"160\" empty-text=\"暂无记录\" />",
+			"codeLines": [
+				"\t\t\t<xq-virtual-list :items=\"[]\" :height=\"160\" empty-text=\"暂无记录\" />",
+				"\t\t</demo-section>"
 			]
 		}
 	],
