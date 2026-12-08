@@ -12,7 +12,14 @@ import ExampleBlock from '@/components/ExampleBlock.vue'
 
 const props = defineProps<{ name: string }>()
 
-const doc = computed<ComponentDoc | null>(() => (docs as Record<string, ComponentDoc>)[props.name] ?? null)
+// docs.ts 键以 camelCase 为主（如 autoComplete），路由键为 kebab-case（auto-complete）：
+// 先精确匹配，再 kebab→camel 归一兜底（与 getExamples 同策略）
+function toCamel(s: string): string {
+	return s.replace(/-([a-z])/g, (_, c: string) => c.toUpperCase())
+}
+const doc = computed<ComponentDoc | null>(
+	() => (docs as Record<string, ComponentDoc>)[props.name] ?? (docs as Record<string, ComponentDoc>)[toCamel(props.name)] ?? null
+)
 const item = computed(() => findItem(props.name))
 const title = computed(() => item.value?.title ?? 'xq-' + props.name)
 // 上一篇 / 下一篇：computed 保证路由复用组件实例时跟随 props.name 更新
